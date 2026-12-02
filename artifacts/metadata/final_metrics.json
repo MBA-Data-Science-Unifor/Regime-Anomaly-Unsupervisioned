@@ -10,7 +10,7 @@
     ]
   },
   "validacao": {
-    "tempo_ajuste_s": 0.13330630000018573,
+    "tempo_ajuste_s": 0.18620209999971848,
     "silhouette": 0.8226702885282484,
     "davies_bouldin": 0.2609881586087202,
     "calinski_harabasz": 44174.93198103584,
