@@ -12,6 +12,7 @@ from .config import ARTIFACTS
 RESULTS_PATH = ARTIFACTS / "data" / "processed" / "analysis_results.csv"
 METRICS_PATH = ARTIFACTS / "metadata" / "final_metrics.json"
 MODEL_PATH = ARTIFACTS / "models" / "final_model.joblib"
+SUPERVISED_MODEL_PATH = ARTIFACTS / "models" / "supervised_load_type.joblib"
 PREPROCESSING_PATH = ARTIFACTS / "metadata" / "preprocessing.json"
 PREPARED_PATH = ARTIFACTS / "data" / "processed" / "prepared_dataset.csv"
 MANIFEST_PATH = ARTIFACTS / "metadata" / "manifest.json"
@@ -101,6 +102,7 @@ def audit_artifacts() -> pd.DataFrame:
         ("Resultados", RESULTS_PATH, "Notebook 03"),
         ("Métricas", METRICS_PATH, "Notebook 03"),
         ("Modelo", MODEL_PATH, "Notebook 03"),
+        ("Modelo supervisionado", ARTIFACTS / "models" / "supervised_load_type.joblib", "Notebook 03"),
     ]
     try:
         manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
@@ -141,7 +143,7 @@ def audit_artifacts() -> pd.DataFrame:
         known = {value for value in source_hashes if value}
         if len(known) > 1:
             affected = audit["Artefato"].isin(
-                ["Base preparada", "Preparação", "Resultados", "Métricas", "Modelo"]
+                ["Base preparada", "Preparação", "Resultados", "Métricas", "Modelo", "Modelo supervisionado"]
             )
             audit.loc[affected & (audit["Integridade"] == "Íntegro"), "Integridade"] = (
                 "Proveniência divergente"

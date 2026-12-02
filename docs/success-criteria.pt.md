@@ -23,6 +23,9 @@
 - relatar concordância externa sem usá-la para treinar os agrupamentos e reconhecer
   que o teste histórico não é plenamente independente;
 - relatar alertas e limitações; a sensibilidade para falhas requer rótulos ainda ausentes;
+- comparar, no replay, os regimes não supervisionados com as previsões experimentais
+  de `Load_Type`, distinguindo-as dos rótulos originais e registrando que cenários
+  alterados não possuem novos rótulos reais;
 - distinguir descobertas exploratórias de conclusões aprovadas.
 
 ## Entrega

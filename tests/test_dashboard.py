@@ -62,6 +62,7 @@ def test_artifact_audit_detects_modified_output_and_provenance(tmp_path, monkeyp
         "RESULTS_PATH": root / "data/processed/analysis_results.csv",
         "METRICS_PATH": root / "metadata/final_metrics.json",
         "MODEL_PATH": root / "models/final_model.joblib",
+        "SUPERVISED_MODEL_PATH": root / "models/supervised_load_type.joblib",
         "MANIFEST_PATH": root / "metadata/manifest.json",
     }
     monkeypatch.setattr(dashboard, "ARTIFACTS", root)
@@ -72,7 +73,7 @@ def test_artifact_audit_detects_modified_output_and_provenance(tmp_path, monkeyp
     raw_hash = hashlib.sha256(b"raw").hexdigest()
     paths["PREPROCESSING_PATH"].write_text(json.dumps({"fonte": {"sha256": raw_hash}}))
     paths["METRICS_PATH"].write_text(json.dumps({"dados_sha256": raw_hash}))
-    for key in ("PREPARED_PATH", "RESULTS_PATH", "MODEL_PATH"):
+    for key in ("PREPARED_PATH", "RESULTS_PATH", "MODEL_PATH", "SUPERVISED_MODEL_PATH"):
         paths[key].write_bytes(b"result")
     hashes = {
         path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()

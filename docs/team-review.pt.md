@@ -25,6 +25,8 @@ D3 e D8 são as que mais mudam a leitura dos resultados.
 
 ## 2. Nomes dos regimes (equipe da planta)
 
+O notebook 03 publica separadamente o KNN supervisionado selecionado pela validação, junto ao seu pré-processamento. No replay, suas previsões de `Load_Type` são apresentadas ao lado dos regimes do K-Means e dos rótulos originais quando disponíveis. A comparação com rótulos originais após alterar as entradas é descritiva: esses rótulos não são recalculados para o cenário. O teste é retrospectivo e não valida o detector de falhas; o KNN não altera os modelos não supervisionados.
+
 As evidências sustentam os três nomes:
 
 - **ocioso indutivo** — um bloco noturno longo e regular (episódio mediano de 9,75 h),

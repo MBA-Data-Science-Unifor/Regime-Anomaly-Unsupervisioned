@@ -253,3 +253,4 @@ artifacts/notebooks/.*.ipynb
 !artifacts/metadata/preprocessing.json
 !artifacts/metadata/manifest.json
 !artifacts/models/final_model.joblib
+!artifacts/models/supervised_load_type.joblib

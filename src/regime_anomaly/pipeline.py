@@ -41,6 +41,7 @@ ARTIFACT_CONTRACT = {
     "prepared_data": "data/processed/prepared_dataset.csv",
     "processed_data": "data/processed/analysis_results.csv",
     "model": "models/final_model.joblib",
+    "supervised_model": "models/supervised_load_type.joblib",
     "metrics": "metadata/final_metrics.json",
     "preprocessing": "metadata/preprocessing.json",
     "manifest": "metadata/manifest.json",
