@@ -15,6 +15,25 @@ A EDA implementada está registrada em `artifacts/notebooks/01_EDA.ipynb`.
 
 ## Regras de interpretação
 
+### Rótulos originais e perfis descobertos
+
+`Load_Type` contém as três categorias fornecidas na base. Sua forte relação observada
+com horário e calendário é compatível com faixas tarifárias; isso não demonstra como os
+rótulos foram atribuídos nem que cada leitura tenha sido validada por uma pessoa. Uma
+eventual regra definida por especialistas e aplicada automaticamente é uma possibilidade,
+não uma informação confirmada pela análise.
+
+Os clusters descrevem semelhanças entre medições elétricas e podem divergir de
+`Load_Type`, pois respondem a outra pergunta. Os nomes “ocioso indutivo”, “ocioso
+capacitivo” e “produção” são interpretações dos perfis e precisam de validação com a
+equipe operacional e registros de produção ou manutenção. A base cobre uma instalação
+em 2018, e a escolha de três grupos não garante que todos os estados operacionais
+possíveis estejam representados; um grupo pode reunir situações distintas.
+
+Na etapa posterior, uma regra de maioria baseada no calendário reproduziu cerca de 92%
+dos rótulos de treino na própria amostra usada para construir a regra, evidência de
+associação com o calendário, não uma avaliação independente ou prova de origem tarifária.
+
 - `Load_Type` fornece apenas o número três e sua frequência descritiva;
 - projeções não definem grupos;
 - cotovelo, silhueta, AIC e BIC são diagnósticos, não seletores automáticos;

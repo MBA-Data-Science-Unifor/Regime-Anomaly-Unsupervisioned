@@ -18,6 +18,14 @@ artifacts/data/raw/Steel_industry_data.csv
 A base contém 35.040 medições de 2018 em intervalos de 15 minutos, 11 colunas e
 três níveis de carga: `Light_Load`, `Medium_Load` e `Maximum_Load`.
 
+**Como interpretar os perfis:** `Load_Type` apresenta forte relação com o calendário,
+compatível com faixas tarifárias; a análise não comprova como os rótulos foram criados
+nem se cada leitura recebeu validação humana. Os regimes descobertos pelos modelos
+descrevem semelhanças entre medições elétricas e não equivalem automaticamente a essas
+categorias. Seus nomes são hipóteses que precisam de validação pela equipe operacional.
+As medições de uma instalação em 2018 e a escolha de três grupos não garantem a cobertura
+de todos os estados possíveis da operação.
+
 ## Estado atual
 
 - EDA (`01_EDA.ipynb`), pré-processamento (`02_Preprocessing.ipynb`) e modelagem (`03_Modeling.ipynb`) implementados e
@@ -34,14 +42,17 @@ três níveis de carga: `Light_Load`, `Medium_Load` e `Maximum_Load`.
 - experimento supervisionado separado de KNN para `Load_Type`: F1 macro de 0,919 na
   validação e 0,593 no teste histórico, com calendário; os resultados exigem investigação
   da diferença entre períodos;
-- dashboard Streamlit de monitoramento (visão geral, monitoramento, alertas, modelos e
-  relatórios) lendo os resultados publicados, com teste por CSV e cenários sintéticos
-  para investigar a sensibilidade dos alertas;
+- dashboard Streamlit organizado em quatro seções: **Apresentação do projeto**, **Visão Geral**,
+  **Cenários** e **Artefatos**. A Visão Geral reúne os dados, resultados dos modelos,
+  o monitoramento temporal e a triagem de alertas; o painel lê os resultados publicados,
+  aceita teste por CSV e oferece cenários sintéticos para investigar a sensibilidade dos alertas;
 
-O dashboard organiza visão geral, monitoramento, alertas, modelos, cenários e artefatos
-em abas. A aba de artefatos mostra origem e verificação de integridade; a aba de cenários
-permite testar alterações sintéticas em uma leitura de validação e comparar o alerta
-bruto com o filtrado. Essas simulações não são falhas confirmadas.
+O dashboard usa a barra lateral para navegar entre quatro seções. **Apresentação do projeto** introduz o
+problema, os objetivos e o escopo. **Visão Geral** reúne os dados, dicionários, descobertas,
+resultados dos modelos, monitoramento e triagem dos alertas em subseções separadas; o filtro
+de período aparece nas visualizações históricas. A aplicação direta do modelo a CSV fica
+em **Modelos e avaliação**. **Cenários** permite simulações; **Artefatos** explica os arquivos e sua integridade. As simulações
+não são falhas confirmadas.
 
 ## Equipe
 

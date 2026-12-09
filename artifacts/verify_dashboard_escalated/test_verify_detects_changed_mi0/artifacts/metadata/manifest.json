@@ -1,0 +1,20 @@
+{
+  "dados_brutos": {
+    "arquivo": "raw.csv",
+    "bytes": 16,
+    "sha256": "dfbb6de951a06b19b886368340f10dd38e7cdd0643cc22962dceaec32186a497",
+    "origem": "UCI Machine Learning Repository, dataset 851",
+    "url": "https://archive.ics.uci.edu/dataset/851/steel+industry+energy+consumption",
+    "doi": "10.24432/C52G8C",
+    "licenca": "CC BY 4.0"
+  },
+  "artefatos": {
+    "metadata/final_metrics.json": "ba34493562c028f4f0dff9dc6e839323aba7a3eb99e4affb8269bae0c6478aff",
+    "tables/a.csv": "b2479617867634c3c50bd57658a66485daff9e1250d15bb5c987e0ee23badd2b"
+  },
+  "reproducao": [
+    "uv sync --locked --group analysis --group docs",
+    "uv run invoke notebooks  # executa 01, 02, 02b, 03, 04 e 05 em ordem",
+    "uv run regime-analysis  # confere os artefatos contra este manifesto"
+  ]
+}
