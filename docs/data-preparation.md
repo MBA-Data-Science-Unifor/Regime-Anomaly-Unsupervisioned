@@ -60,12 +60,15 @@ inspected on the training period only, to understand its meaning, and is otherwi
 reserved for external assessment. Fitted transformers are not serialized during
 preparation; notebook 03 refits them on train and stores them with the final model.
 
-## Outputs (regenerated locally, not versioned)
+## Preparation outputs
 
 - `artifacts/data/processed/prepared_dataset.csv`
 - `artifacts/metadata/preprocessing.json` (raw-file SHA-256, boundaries, feature sets,
   quality report, library versions)
 - `artifacts/tables/preprocessamento_*.csv` and figures `21`–`24` in `artifacts/images/`
+
+The first two files are part of the tracked dashboard snapshot. Tables and figures
+are regenerated locally and ignored by Git.
 
 ## Decisions still open
 

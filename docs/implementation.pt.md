@@ -124,10 +124,23 @@ suporte à investigação operacional, não diagnóstico de falha ou previsão d
 
 ## Execução
 
+Para apresentar o painel após clonar o repositório, com Python 3.12+ e `uv`:
+
+    uv sync --locked --no-dev
+    uv run --no-dev streamlit run src/app.py
+
+O CSV bruto, os resultados, o manifesto e os modelos necessários já estão versionados.
+Para ler a documentação localmente, em outro terminal:
+
+    uv sync --locked --no-dev --group docs
+    uv run --no-dev --group docs invoke docs
+
+Abra o endereço exibido pelo MkDocs (por padrão, `http://127.0.0.1:8000/`).
+Para reproduzir a análise ou trabalhar na documentação e nos testes, opcionalmente:
+
     uv sync --locked --group analysis --group docs --group test
     uv run invoke notebooks                 # 01 a 03 em ordem; --start 03_Modeling para retomar
     uv run regime-analysis                  # compara os artefatos com o manifesto
-    uv run streamlit run src/app.py
     uv run invoke docs --build --strict
     uv run pytest
 

@@ -25,9 +25,9 @@ and Streamlit.
 | `models/` | serialized `final_model.joblib` (`ModelBundle`) and experimental `supervised_load_type.joblib` |
 | `metadata/` | preprocessing metadata, final metrics, hashes, parameters, and manifest |
 
-The current raw source is `data/raw/Steel_industry_data.csv`. Generated contents and
-local raw data are intentionally ignored by Git; only directory placeholders are kept.
-Run notebooks 01–03 to reproduce them. Notebook 03 is the publication step: it writes
+The raw CSV and runtime snapshot listed above are tracked in Git, so the dashboard
+can run after dependency installation. Other generated outputs are ignored.
+Run notebooks 01–03 only to reproduce the analysis. Notebook 03 is the publication step: it writes
 the final model, metrics, results, and integrity manifest. Retrospective findings and
 pending operational decisions are documented in `docs/`.
 

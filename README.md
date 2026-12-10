@@ -71,19 +71,14 @@ ajuste, sem utilizar o rótulo para treinar os modelos não supervisionados.
 
 ## Artefatos e versionamento
 
-### Snapshot de producao
+### Arquivos disponíveis após o clone
 
-Em adicao ao CSV bruto, o Git deve conter somente o conjunto aprovado e lido na
-execucao: `analysis_results.csv`, `prepared_dataset.csv`, `preprocessing.json`,
-`final_metrics.json`, `manifest.json` e `final_model.joblib`. O modelo tambem e usado
-por `test_published_model_scores_raw_uci_rows`. Tabelas, imagens, modelos auxiliares e
-saidas intermediarias continuam regeneraveis e ignorados.
-
-O CSV bruto `artifacts/data/raw/Steel_industry_data.csv` é versionado para garantir uma
-execução reproduzível dos notebooks. As demais saídas regeneráveis não são versionadas
-para evitar crescimento do repositório. O `.gitignore` preserva apenas os arquivos
-`.gitkeep` dentro de `artifacts/data/processed`, `images`, `tables`, `models` e
-`metadata`.
+O Git inclui o CSV bruto e o conjunto necessário para apresentar o dashboard:
+`analysis_results.csv`, `prepared_dataset.csv`, `preprocessing.json`,
+`final_metrics.json`, `manifest.json`, `final_model.joblib` e
+`supervised_load_type.joblib`, nos respectivos diretórios de `artifacts/`.
+Assim, não é preciso baixar dados nem executar os notebooks para abrir o painel.
+O `.gitignore` exclui tabelas, imagens e saídas intermediárias regeneráveis.
 
 Ao executar o EDA, são produzidos localmente:
 
@@ -107,6 +102,26 @@ como "Atenção" as leituras com `is_anomaly`.
 ## Ambiente e execução
 
 Requer Python 3.12 ou superior e [uv](https://docs.astral.sh/uv/).
+No diretório do projeto, execute:
+
+```bash
+uv sync --locked --no-dev
+uv run --no-dev streamlit run src/app.py
+```
+
+O Streamlit exibirá o endereço local do painel. Os dados e modelos publicados já estão
+no clone; este é o fluxo suficiente para a apresentação.
+
+Para ler a documentação em um servidor local, execute em outro terminal:
+
+```bash
+uv sync --locked --no-dev --group docs
+uv run --no-dev --group docs invoke docs
+```
+
+Abra o endereço exibido pelo MkDocs (por padrão, `http://127.0.0.1:8000/`).
+
+### Reproduzir ou desenvolver a análise (opcional)
 
 O CSV bruto já está disponível em `artifacts/data/raw/Steel_industry_data.csv`. Caso
 precise restaurá-lo, baixe `Steel_industry_data.csv` da
@@ -117,7 +132,6 @@ mantenha esse mesmo nome e caminho. O projeto nunca baixa o arquivo automaticame
 uv sync --locked --group analysis --group docs --group test
 uv run invoke notebooks          # executa 01 a 03 em ordem e regenera os artefatos
 uv run regime-analysis           # confere os artefatos contra o manifesto (SHA-256)
-uv run streamlit run src/app.py
 uv run invoke docs --build --strict
 uv run pytest
 ```
