@@ -38,7 +38,10 @@ packages = ["src/regime_anomaly"]
 [tool.hatch.build.targets.sdist]
 exclude = [
     "/.uv-cache",
+    "/.uv-cache-ci",
     "/.venv",
+    "/.pytest_temp_ci",
+    "/artifacts/ci_pytest_validation",
     "/artifacts/data/raw",
     "/site",
 ]

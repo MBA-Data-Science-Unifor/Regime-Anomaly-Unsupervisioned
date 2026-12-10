@@ -50,6 +50,9 @@ coverage.xml
 *.lcov
 .hypothesis/
 .pytest_cache/
+.pytest_temp_ci/
+.uv-cache-ci/
+artifacts/ci_pytest_validation/
 cover/
 
 # Translations

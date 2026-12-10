@@ -37,16 +37,14 @@ def generate_synthetic_generalization_frame(
     end_at = pd.Timestamp(end).normalize() + pd.Timedelta(days=1)
     if end_at <= start_at:
         raise ValueError("A data final deve ser posterior à data inicial.")
-    timestamps = pd.date_range(
-        start_at + pp.EXPECTED_FREQUENCY, end_at, freq=pp.EXPECTED_FREQUENCY
-    )
+    timestamps = pd.date_range(start_at + pp.EXPECTED_FREQUENCY, end_at, freq=pp.EXPECTED_FREQUENCY)
     if timestamps.empty:
         raise ValueError("O intervalo sintético não contém leituras.")
     source = reference.copy()
     source[pp.TIMESTAMP_COLUMN] = pd.to_datetime(source[pp.TIMESTAMP_COLUMN])
-    source[pp.NSM] = source[pp.TIMESTAMP_COLUMN].dt.hour * 3600 + source[
-        pp.TIMESTAMP_COLUMN
-    ].dt.minute * 60
+    source[pp.NSM] = (
+        source[pp.TIMESTAMP_COLUMN].dt.hour * 3600 + source[pp.TIMESTAMP_COLUMN].dt.minute * 60
+    )
     numeric = [*pp.ELECTRICAL_COLUMNS]
     rng = np.random.default_rng(seed)
     pools = {nsm: group[numeric].to_numpy() for nsm, group in source.groupby(pp.NSM)}

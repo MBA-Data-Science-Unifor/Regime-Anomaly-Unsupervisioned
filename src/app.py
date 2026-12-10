@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import timedelta
+from datetime import date, timedelta
 from textwrap import dedent
 
 import joblib
@@ -35,22 +35,29 @@ from regime_anomaly.scenarios import (
 st.set_page_config(page_title="Steel Energy | Monitoramento", page_icon="⚡", layout="wide")
 
 theme = {
-    "background": "#18181B", "card": "#27272A", "text": "#F4F4F5",
-    "muted": "#A1A1AA", "border": "#52525B", "energy": "#C4A35A",
-    "alert": "#EF4444", "suppressed": "#A1A1AA", "reference": "#D4D4D8",
-    "regimes": ["#60A5FA", "#34D399", "#C084FC"], "table": "#27272A",
+    "background": "#18181B",
+    "card": "#27272A",
+    "text": "#F4F4F5",
+    "muted": "#A1A1AA",
+    "border": "#52525B",
+    "energy": "#C4A35A",
+    "alert": "#EF4444",
+    "suppressed": "#A1A1AA",
+    "reference": "#D4D4D8",
+    "regimes": ["#60A5FA", "#34D399", "#C084FC"],
+    "table": "#27272A",
 }
 
 st.markdown(
     f"""<style>
-    .stApp {{background: {theme['background']}; color: {theme['text']}; font-family: "Segoe UI", "Inter", sans-serif;}}
-    [data-testid="stSidebar"], [data-testid="stHeader"] {{background: {theme['card']}; color: {theme['text']};}}
-    [data-testid="stSidebar"] {{border-right: 1px solid {theme['border']};}}
-    [data-testid="stAppViewContainer"], [data-testid="stMain"] {{background: {theme['background']}; color: {theme['text']};}}
-    .stApp p, .stApp label, .stApp h1, .stApp h2, .stApp h3, .stApp h4 {{color: {theme['text']};}}
-    [data-baseweb="select"] > div, [data-baseweb="input"] > div, [data-baseweb="base-input"] {{background: {theme['card']}; color: {theme['text']}; border-color: {theme['border']};}}
-    [data-baseweb="select"] svg {{fill: {theme['text']};}}
-    [data-testid="stSidebar"] button, [data-testid="stMain"] button {{color: {theme['text']}; border-color: {theme['border']};}}
+    .stApp {{background: {theme["background"]}; color: {theme["text"]}; font-family: "Segoe UI", "Inter", sans-serif;}}
+    [data-testid="stSidebar"], [data-testid="stHeader"] {{background: {theme["card"]}; color: {theme["text"]};}}
+    [data-testid="stSidebar"] {{border-right: 1px solid {theme["border"]};}}
+    [data-testid="stAppViewContainer"], [data-testid="stMain"] {{background: {theme["background"]}; color: {theme["text"]};}}
+    .stApp p, .stApp label, .stApp h1, .stApp h2, .stApp h3, .stApp h4 {{color: {theme["text"]};}}
+    [data-baseweb="select"] > div, [data-baseweb="input"] > div, [data-baseweb="base-input"] {{background: {theme["card"]}; color: {theme["text"]}; border-color: {theme["border"]};}}
+    [data-baseweb="select"] svg {{fill: {theme["text"]};}}
+    [data-testid="stSidebar"] button, [data-testid="stMain"] button {{color: {theme["text"]}; border-color: {theme["border"]};}}
     [data-testid="stSidebar"] [data-testid="stButton"] button {{
         justify-content: flex-start; width: 100%; border: 1px solid transparent;
         background: transparent; border-radius: 8px; padding: .55rem .75rem; text-align: left;
@@ -78,17 +85,17 @@ st.markdown(
     .stApp button[kind="primary"] p {{color: #18181B;}}
     .stApp button[kind="primary"]:hover {{background: #C4A35A; border-color: #C4A35A; color: #18181B;}}
     [data-testid="stMainBlockContainer"] {{padding-top: 2.5rem; max-width: 1500px;}}
-    div[data-testid="stMetric"] {{background: {theme['card']}; border: 1px solid {theme['border']};
+    div[data-testid="stMetric"] {{background: {theme["card"]}; border: 1px solid {theme["border"]};
         border-radius: 10px; padding: 18px 20px; min-height: 105px;}}
-    div[data-testid="stMetricLabel"] {{color: {theme['muted']}; font-size: .92rem;}}
-    div[data-testid="stMetricValue"] {{color: {theme['text']}; font-weight: 600;}}
-    div[data-testid="stVerticalBlockBorderWrapper"] > div {{background: {theme['card']};
-        border: 1px solid {theme['border']}; border-radius: 10px;}}
-    .stTabs [data-baseweb="tab-list"] {{gap: 8px; border-bottom: 1px solid {theme['border']};}}
-    .stTabs [data-baseweb="tab"] {{padding: 12px 14px; color: {theme['muted']}; font-size: .95rem; font-weight: 600;}}
-    .stTabs [aria-selected="true"] {{color: {theme['energy']};}}
-    .eyebrow {{font-size: .78rem; color: {theme['energy']}; letter-spacing: .12em; font-weight: 700;}}
-    .subtitle {{color: {theme['muted']}; margin-top: -.45rem; font-size: 1rem;}}
+    div[data-testid="stMetricLabel"] {{color: {theme["muted"]}; font-size: .92rem;}}
+    div[data-testid="stMetricValue"] {{color: {theme["text"]}; font-weight: 600;}}
+    div[data-testid="stVerticalBlockBorderWrapper"] > div {{background: {theme["card"]};
+        border: 1px solid {theme["border"]}; border-radius: 10px;}}
+    .stTabs [data-baseweb="tab-list"] {{gap: 8px; border-bottom: 1px solid {theme["border"]};}}
+    .stTabs [data-baseweb="tab"] {{padding: 12px 14px; color: {theme["muted"]}; font-size: .95rem; font-weight: 600;}}
+    .stTabs [aria-selected="true"] {{color: {theme["energy"]};}}
+    .eyebrow {{font-size: .78rem; color: {theme["energy"]}; letter-spacing: .12em; font-weight: 700;}}
+    .subtitle {{color: {theme["muted"]}; margin-top: -.45rem; font-size: 1rem;}}
     </style>""",
     unsafe_allow_html=True,
 )
@@ -122,8 +129,10 @@ def cached_prepared(version: int) -> pd.DataFrame:
 
 @st.cache_data(show_spinner=False, max_entries=4)
 def cached_load_predictions(
-    timestamps: tuple[pd.Timestamp, ...], prepared_version: int,
-    model_version: int, supervised_version: int,
+    timestamps: tuple[pd.Timestamp, ...],
+    prepared_version: int,
+    model_version: int,
+    supervised_version: int,
 ) -> pd.Series:
     prepared = cached_prepared(prepared_version)
     selected = prepared.loc[prepared[pp.TIMESTAMP_COLUMN].isin(timestamps)]
@@ -164,7 +173,11 @@ def plot_style(fig):
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         font={"family": "Segoe UI, Inter, sans-serif", "size": 15, "color": theme["text"]},
-        hoverlabel={"bgcolor": theme["card"], "bordercolor": theme["border"], "font": {"size": 14, "color": theme["text"]}},
+        hoverlabel={
+            "bgcolor": theme["card"],
+            "bordercolor": theme["border"],
+            "font": {"size": 14, "color": theme["text"]},
+        },
         legend={"font": {"size": 14, "color": theme["text"]}, "bgcolor": "rgba(0,0,0,0)"},
         margin={"l": 65, "r": 25, "t": 35, "b": 65},
         legend_title_text="",
@@ -181,14 +194,21 @@ def plot_style(fig):
     fig.update_yaxes(**axis_style)
     # Plotly renders the trace name in a separate secondary hover label.
     # Give both labels the same dark background and light text for contrast.
-    fig.update_traces(hoverlabel={"bgcolor": theme["card"], "bordercolor": theme["border"], "font": {"size": 14, "color": theme["text"]}}, selector=lambda trace: trace.type != "table")
+    fig.update_traces(
+        hoverlabel={
+            "bgcolor": theme["card"],
+            "bordercolor": theme["border"],
+            "font": {"size": 14, "color": theme["text"]},
+        },
+        selector=lambda trace: trace.type != "table",
+    )
     return fig
 
 
 def themed_dataframe(frame: pd.DataFrame, **kwargs) -> None:
     """Apply the dashboard palette to dataframe cells while retaining table interaction."""
     styled = frame.style.set_properties(
-        **{"background-color": theme["table"], "color": theme["text"]}
+        **{"background-color": str(theme["table"]), "color": str(theme["text"])}  # type: ignore[arg-type]
     )
     st.dataframe(styled, **kwargs)
 
@@ -202,71 +222,249 @@ def replay_figure(output: pd.DataFrame, threshold: float, max_frames: int) -> go
     regimes = sorted(output["regime_simulado"].dropna().unique())
     colors = theme["regimes"]
     has_load = "tipo_carga_referencia" in output and output["tipo_carga_referencia"].notna().any()
-    group_columns = (["tipo_carga_referencia"] if has_load else []) + (["tipo_carga_previsto"] if "tipo_carga_previsto" in output else []) + ["regime_simulado"]
+    group_columns = (
+        (["tipo_carga_referencia"] if has_load else [])
+        + (["tipo_carga_previsto"] if "tipo_carga_previsto" in output else [])
+        + ["regime_simulado"]
+    )
     table_rows = len(output.groupby(group_columns, dropna=False))
     table_height = max(180, 55 + 28 * table_rows)
     chart_height = 850
     figure_height = chart_height + table_height + 180
-    fig = make_subplots(rows=3, cols=2, specs=[[{"colspan": 2}, None], [{}, {}], [{"colspan": 2, "type": "table"}, None]],
-                        subplot_titles=("Consumo ao longo do tempo", "Escore de anomalia", "Regimes previstos", "Resumo por regime"),
-                        vertical_spacing=0.06, row_heights=[425, 425, table_height])
-    fig.add_trace(go.Scatter(name="Referência", line={"color": theme["reference"], "width": 1}), row=1, col=1)
-    fig.add_trace(go.Scatter(name="Simulado", line={"color": theme["energy"], "width": 2}), row=1, col=1)
-    fig.add_trace(go.Scatter(name="Anomalia filtrada", mode="markers", marker={"color": theme["alert"], "size": 9, "symbol": "x"}), row=1, col=1)
-    fig.add_trace(go.Scatter(name="Escore de referência", line={"color": theme["reference"]}), row=2, col=1)
+    fig = make_subplots(
+        rows=3,
+        cols=2,
+        specs=[[{"colspan": 2}, None], [{}, {}], [{"colspan": 2, "type": "table"}, None]],
+        subplot_titles=(
+            "Consumo ao longo do tempo",
+            "Escore de anomalia",
+            "Regimes previstos",
+            "Resumo por regime",
+        ),
+        vertical_spacing=0.06,
+        row_heights=[425, 425, table_height],
+    )
+    fig.add_trace(
+        go.Scatter(name="Referência", line={"color": theme["reference"], "width": 1}), row=1, col=1
+    )
+    fig.add_trace(
+        go.Scatter(name="Simulado", line={"color": theme["energy"], "width": 2}), row=1, col=1
+    )
+    fig.add_trace(
+        go.Scatter(
+            name="Anomalia filtrada",
+            mode="markers",
+            marker={"color": theme["alert"], "size": 9, "symbol": "x"},
+        ),
+        row=1,
+        col=1,
+    )
+    fig.add_trace(
+        go.Scatter(name="Escore de referência", line={"color": theme["reference"]}), row=2, col=1
+    )
     fig.add_trace(go.Scatter(name="Escore simulado", line={"color": theme["energy"]}), row=2, col=1)
     for index, regime in enumerate(regimes):
-        fig.add_trace(go.Scatter(name=str(regime), mode="markers", marker={"color": colors[index % len(colors)], "size": 6, "opacity": 0.7}, hovertemplate="Regime: %{fullData.name}<br>Consumo: %{x:.2f} kWh<br>Reativa adiantada: %{y:.2f} kvarh<br>Data: %{text}<extra></extra>"), row=2, col=2)
-    fig.add_trace(go.Scatter(name="Anomalia no cluster", mode="markers", marker={"color": theme["alert"], "size": 9, "symbol": "x"}), row=2, col=2)
+        fig.add_trace(
+            go.Scatter(
+                name=str(regime),
+                mode="markers",
+                marker={"color": colors[index % len(colors)], "size": 6, "opacity": 0.7},
+                hovertemplate="Regime: %{fullData.name}<br>Consumo: %{x:.2f} kWh<br>Reativa adiantada: %{y:.2f} kvarh<br>Data: %{text}<extra></extra>",
+            ),
+            row=2,
+            col=2,
+        )
+    fig.add_trace(
+        go.Scatter(
+            name="Anomalia no cluster",
+            mode="markers",
+            marker={"color": theme["alert"], "size": 9, "symbol": "x"},
+        ),
+        row=2,
+        col=2,
+    )
     for trace in fig.data:
         if trace.type == "scatter" and trace.hovertemplate is None:
             trace.hovertemplate = "%{fullData.name}<br>%{x}<br>Valor: %{y:.3f}<extra></extra>"
-    headings = (["Tipo de carga (referência)"] if has_load else []) + (["Tipo de carga (KNN)"] if "tipo_carga_previsto" in output else []) + ["Regime previsto", "Leituras", "Anomalias filtradas"]
-    fig.add_trace(go.Table(header={"values": headings, "height": 32, "fill_color": theme["border"], "font": {"color": theme["text"]}}, cells={"values": [[] for _ in headings], "height": 28, "fill_color": theme["card"], "font": {"color": theme["text"]}}), row=3, col=1)
-    fig.add_shape(type="line", xref="x2 domain", yref="y2", x0=0, x1=1,
-                  y0=threshold, y1=threshold, line={"dash": "dash", "color": theme["alert"]})
+    headings = (
+        (["Tipo de carga (referência)"] if has_load else [])
+        + (["Tipo de carga (KNN)"] if "tipo_carga_previsto" in output else [])
+        + ["Regime previsto", "Leituras", "Anomalias filtradas"]
+    )
+    fig.add_trace(
+        go.Table(
+            header={
+                "values": headings,
+                "height": 32,
+                "fill_color": theme["border"],
+                "font": {"color": theme["text"]},
+            },
+            cells={
+                "values": [[] for _ in headings],
+                "height": 28,
+                "fill_color": theme["card"],
+                "font": {"color": theme["text"]},
+            },
+        ),
+        row=3,
+        col=1,
+    )
+    fig.add_shape(
+        type="line",
+        xref="x2 domain",
+        yref="y2",
+        x0=0,
+        x1=1,
+        y0=threshold,
+        y1=threshold,
+        line={"dash": "dash", "color": theme["alert"]},
+    )
 
     def frame_data(position):
-        part = output.iloc[:position + 1]
+        part = output.iloc[: position + 1]
         anomalies = part.loc[part["alerta_filtrado"]]
-        data = [go.Scatter(x=part["timestamp"], y=part["consumo_base_kwh"]),
-                go.Scatter(x=part["timestamp"], y=part["consumo_simulado_kwh"]),
-                go.Scatter(x=anomalies["timestamp"], y=anomalies["consumo_simulado_kwh"]),
-                go.Scatter(x=part["timestamp"], y=part["escore_base"]),
-                go.Scatter(x=part["timestamp"], y=part["escore_simulado"])]
+        data = [
+            go.Scatter(x=part["timestamp"], y=part["consumo_base_kwh"]),
+            go.Scatter(x=part["timestamp"], y=part["consumo_simulado_kwh"]),
+            go.Scatter(x=anomalies["timestamp"], y=anomalies["consumo_simulado_kwh"]),
+            go.Scatter(x=part["timestamp"], y=part["escore_base"]),
+            go.Scatter(x=part["timestamp"], y=part["escore_simulado"]),
+        ]
         for regime in regimes:
             group = part.loc[part["regime_simulado"] == regime]
-            data.append(go.Scatter(x=group["consumo_simulado_kwh"], y=group["reativa_adiantada_simulada_kvarh"], text=group["timestamp"].astype(str)))
-        data.append(go.Scatter(x=anomalies["consumo_simulado_kwh"], y=anomalies["reativa_adiantada_simulada_kvarh"]))
-        counts = part.groupby(group_columns, dropna=False).agg(leituras=("timestamp", "size"), anomalias=("alerta_filtrado", "sum")).reset_index().fillna("Sem referência")
-        data.append(go.Table(cells={"values": [counts[column].tolist() for column in group_columns + ["leituras", "anomalias"]]}))
+            data.append(
+                go.Scatter(
+                    x=group["consumo_simulado_kwh"],
+                    y=group["reativa_adiantada_simulada_kvarh"],
+                    text=group["timestamp"].astype(str),
+                )
+            )
+        data.append(
+            go.Scatter(
+                x=anomalies["consumo_simulado_kwh"], y=anomalies["reativa_adiantada_simulada_kvarh"]
+            )
+        )
+        counts = (
+            part.groupby(group_columns, dropna=False)
+            .agg(leituras=("timestamp", "size"), anomalias=("alerta_filtrado", "sum"))
+            .reset_index()
+            .fillna("Sem referência")
+        )
+        data.append(
+            go.Table(
+                cells={
+                    "values": [
+                        counts[column].tolist()
+                        for column in group_columns + ["leituras", "anomalias"]
+                    ]
+                }
+            )
+        )
         return data
 
     initial = frame_data(positions[0])
     for trace, values in zip(fig.data, initial):
         trace.update(values)
-    fig.frames = [go.Frame(name=str(position), data=frame_data(position), traces=list(range(len(fig.data)))) for position in positions]
+    fig.frames = [
+        go.Frame(name=str(position), data=frame_data(position), traces=list(range(len(fig.data))))
+        for position in positions
+    ]
+
     def bounds(values):
         low, high = float(values.min()), float(values.max())
         padding = (high - low) * 0.05 if high > low else max(abs(high) * 0.05, 0.1)
         return [low - padding, high + padding]
 
     time_start, time_end = output["timestamp"].min(), output["timestamp"].max()
-    time_padding = (time_end - time_start) * 0.02 if time_end > time_start else pd.Timedelta(minutes=15)
+    time_padding = (
+        (time_end - time_start) * 0.02 if time_end > time_start else pd.Timedelta(minutes=15)
+    )
     time_range = [time_start - time_padding, time_end + time_padding]
-    consumption_range = bounds(pd.concat([output["consumo_base_kwh"], output["consumo_simulado_kwh"]]))
-    score_range = bounds(pd.concat([output["escore_base"], output["escore_simulado"], pd.Series([threshold])]))
+    consumption_range = bounds(
+        pd.concat([output["consumo_base_kwh"], output["consumo_simulado_kwh"]])
+    )
+    score_range = bounds(
+        pd.concat([output["escore_base"], output["escore_simulado"], pd.Series([threshold])])
+    )
     fig.update_xaxes(title_text="Data e hora", range=time_range, row=1, col=1)
     fig.update_yaxes(title_text="Consumo (kWh)", range=consumption_range, row=1, col=1)
     fig.update_xaxes(title_text="Data e hora", range=time_range, row=2, col=1)
     fig.update_yaxes(title_text="Escore", range=score_range, row=2, col=1)
-    fig.update_xaxes(title_text="Consumo (kWh)", range=bounds(output["consumo_simulado_kwh"]), row=2, col=2)
-    fig.update_yaxes(title_text="Reativa adiantada (kvarh)", range=bounds(output["reativa_adiantada_simulada_kvarh"]), row=2, col=2)
-    fig.update_layout(height=figure_height, hovermode="closest", legend={"orientation": "h", "x": 0.5, "xanchor": "center", "y": 1.08},
-        updatemenus=[{"type": "buttons", "direction": "left", "x": 0.5, "xanchor": "center", "y": 1.14, "active": -1, "showactive": False, "bgcolor": "#3F3F46", "bordercolor": "#71717A", "font": {"color": "#F4F4F5", "size": 14}, "buttons": [
-            {"label": "▶ Reproduzir", "method": "animate", "args": [None, {"mode": "immediate", "frame": {"duration": 150, "redraw": True}, "fromcurrent": False, "transition": {"duration": 0}}]},
-            {"label": "❚❚ Pausar", "method": "animate", "args": [[None], {"mode": "immediate", "frame": {"duration": 0, "redraw": True}, "transition": {"duration": 0}}]}]}],
-        sliders=[{"currentvalue": {"prefix": "Até: "}, "steps": [{"label": output.iloc[pos]["timestamp"].strftime("%d/%m %H:%M"), "method": "animate", "args": [[str(pos)], {"mode": "immediate", "frame": {"duration": 0, "redraw": True}, "transition": {"duration": 0}}]} for pos in positions]}])
+    fig.update_xaxes(
+        title_text="Consumo (kWh)", range=bounds(output["consumo_simulado_kwh"]), row=2, col=2
+    )
+    fig.update_yaxes(
+        title_text="Reativa adiantada (kvarh)",
+        range=bounds(output["reativa_adiantada_simulada_kvarh"]),
+        row=2,
+        col=2,
+    )
+    fig.update_layout(
+        height=figure_height,
+        hovermode="closest",
+        legend={"orientation": "h", "x": 0.5, "xanchor": "center", "y": 1.08},
+        updatemenus=[
+            {
+                "type": "buttons",
+                "direction": "left",
+                "x": 0.5,
+                "xanchor": "center",
+                "y": 1.14,
+                "active": -1,
+                "showactive": False,
+                "bgcolor": "#3F3F46",
+                "bordercolor": "#71717A",
+                "font": {"color": "#F4F4F5", "size": 14},
+                "buttons": [
+                    {
+                        "label": "▶ Reproduzir",
+                        "method": "animate",
+                        "args": [
+                            None,
+                            {
+                                "mode": "immediate",
+                                "frame": {"duration": 150, "redraw": True},
+                                "fromcurrent": False,
+                                "transition": {"duration": 0},
+                            },
+                        ],
+                    },
+                    {
+                        "label": "❚❚ Pausar",
+                        "method": "animate",
+                        "args": [
+                            [None],
+                            {
+                                "mode": "immediate",
+                                "frame": {"duration": 0, "redraw": True},
+                                "transition": {"duration": 0},
+                            },
+                        ],
+                    },
+                ],
+            }
+        ],
+        sliders=[
+            {
+                "currentvalue": {"prefix": "Até: "},
+                "steps": [
+                    {
+                        "label": output.iloc[pos]["timestamp"].strftime("%d/%m %H:%M"),
+                        "method": "animate",
+                        "args": [
+                            [str(pos)],
+                            {
+                                "mode": "immediate",
+                                "frame": {"duration": 0, "redraw": True},
+                                "transition": {"duration": 0},
+                            },
+                        ],
+                    }
+                    for pos in positions
+                ],
+            }
+        ],
+    )
     plot_style(fig)
     fig.update_layout(margin={"l": 70, "r": 70, "t": 100, "b": 100})
     return fig
@@ -300,7 +498,8 @@ def overview(frame: pd.DataFrame) -> None:
     cards = st.columns(4)
     cards[0].metric("Leituras no período", f"{len(frame):,}".replace(",", "."))
     cards[1].metric(
-        "Leituras para investigar", f"{alert_count:,}".replace(",", ".") if classified_count else "—",
+        "Leituras para investigar",
+        f"{alert_count:,}".replace(",", ".") if classified_count else "—",
         help="Leituras consideradas incomuns após o filtro de transições entre regimes.",
     )
     cards[2].metric(
@@ -373,25 +572,35 @@ def overview(frame: pd.DataFrame) -> None:
             try:
                 with st.spinner("Calculando as previsões do período..."):
                     predictions = cached_load_predictions(
-                        tuple(frame["timestamp"]), versions[4], versions[2],
+                        tuple(frame["timestamp"]),
+                        versions[4],
+                        versions[2],
                         SUPERVISED_MODEL_PATH.stat().st_mtime_ns,
                     )
                 if predictions.empty:
                     st.info("Não há leituras correspondentes na base preparada.")
                 else:
-                    counts = predictions.value_counts().reindex(
-                        ["Light_Load", "Medium_Load", "Maximum_Load"], fill_value=0
-                    ).rename_axis("Tipo de carga previsto").reset_index(name="Leituras")
+                    counts = (
+                        predictions.value_counts()
+                        .reindex(["Light_Load", "Medium_Load", "Maximum_Load"], fill_value=0)
+                        .rename_axis("Tipo de carga previsto")
+                        .reset_index(name="Leituras")
+                    )
                     chart = px.bar(
-                        counts, x="Tipo de carga previsto", y="Leituras",
-                        color="Tipo de carga previsto", color_discrete_sequence=theme["regimes"],
+                        counts,
+                        x="Tipo de carga previsto",
+                        y="Leituras",
+                        color="Tipo de carga previsto",
+                        color_discrete_sequence=theme["regimes"],
                     )
                     plot_style(chart)
                     chart.update_layout(showlegend=False, height=330)
                     chart.update_xaxes(automargin=True)
                     chart.update_yaxes(automargin=True)
                     st.plotly_chart(chart, width="stretch", theme=None)
-                    st.caption(f"{len(predictions):,} leituras classificadas pelo KNN no período selecionado.")
+                    st.caption(
+                        f"{len(predictions):,} leituras classificadas pelo KNN no período selecionado."
+                    )
             except (OSError, ValueError, KeyError, TypeError, AttributeError) as error:
                 st.error(f"Não foi possível calcular os tipos de carga: {error}")
     st.caption("Leituras incomuns merecem investigação; não indicam necessariamente uma falha.")
@@ -634,16 +843,36 @@ def study_evidence(metrics: dict) -> None:
 
     st.markdown("### Como o estudo foi realizado")
     stages = [
-        ("01 · Exploração", ("Verificamos qualidade, distribuições, relações e padrões de calendário. "
-         "PCA e t-SNE ajudaram a visualizar a estrutura; não definiram os grupos.")),
-        ("02 · Preparação", ("Corrigimos a convenção de meia-noite e separamos o ano em treino "
-         "(jan–ago), validação (set–out) e teste histórico (nov–dez). Transformações aprendidas "
-         "usam apenas o treino.")),
-        ("03 · Modelagem", ("Comparamos K-Means e misturas gaussianas para três grupos. "
-         "O K-Means elétrico foi selecionado por estabilidade, tamanho dos grupos e silhueta. "
-         "O Isolation Forest ordena leituras por atipicidade.")),
-        ("04 · Revisão", ("Comparamos períodos, avaliamos alertas em mudanças de regime e "
-         "registramos hipóteses e decisões que dependem da equipe e da operação.")),
+        (
+            "01 · Exploração",
+            (
+                "Verificamos qualidade, distribuições, relações e padrões de calendário. "
+                "PCA e t-SNE ajudaram a visualizar a estrutura; não definiram os grupos."
+            ),
+        ),
+        (
+            "02 · Preparação",
+            (
+                "Corrigimos a convenção de meia-noite e separamos o ano em treino "
+                "(jan–ago), validação (set–out) e teste histórico (nov–dez). Transformações aprendidas "
+                "usam apenas o treino."
+            ),
+        ),
+        (
+            "03 · Modelagem",
+            (
+                "Comparamos K-Means e misturas gaussianas para três grupos. "
+                "O K-Means elétrico foi selecionado por estabilidade, tamanho dos grupos e silhueta. "
+                "O Isolation Forest ordena leituras por atipicidade."
+            ),
+        ),
+        (
+            "04 · Revisão",
+            (
+                "Comparamos períodos, avaliamos alertas em mudanças de regime e "
+                "registramos hipóteses e decisões que dependem da equipe e da operação."
+            ),
+        ),
     ]
     for title, description in stages:
         with st.container(border=True):
@@ -655,11 +884,19 @@ def study_evidence(metrics: dict) -> None:
     test = metrics.get("teste", {})
     filter_test = metrics.get("filtro_transicao", {}).get("por_particao", {}).get("test", {})
     a, b, c = st.columns(3)
-    a.metric("Silhueta · validação", f"{validation['silhouette']:.3f}" if "silhouette" in validation else "—")
-    b.metric("Silhueta · teste histórico", f"{test['silhouette']:.3f}" if "silhouette" in test else "—")
+    a.metric(
+        "Silhueta · validação",
+        f"{validation['silhouette']:.3f}" if "silhouette" in validation else "—",
+    )
+    b.metric(
+        "Silhueta · teste histórico", f"{test['silhouette']:.3f}" if "silhouette" in test else "—"
+    )
     before = filter_test.get("alertas_sem_filtro")
     after = filter_test.get("alertas_com_filtro")
-    c.metric("Alertas no teste · antes → depois", f"{int(before)} → {int(after)}" if before is not None and after is not None else "—")
+    c.metric(
+        "Alertas no teste · antes → depois",
+        f"{int(before)} → {int(after)}" if before is not None and after is not None else "—",
+    )
     st.caption(
         "A silhueta resume a separação e a compactação dos grupos; valores maiores indicam "
         "melhor separação nesse espaço. O filtro remove alertas em fronteiras de regime; "
@@ -690,19 +927,22 @@ def study_evidence(metrics: dict) -> None:
     )
     with data_tab:
         st.caption("Campos da base original; cada linha representa um intervalo de 15 minutos.")
-        dictionary = pd.DataFrame([
-            ("date", "Fim do intervalo de medição; a meia-noite é corrigida na preparação."),
-            ("Usage_kWh", "Energia ativa consumida no intervalo, em kWh."),
-            ("Lagging_Current_Reactive.Power_kVarh", "Energia reativa atrasada, em kVarh."),
-            ("Leading_Current_Reactive_Power_kVarh", "Energia reativa adiantada, em kVarh."),
-            ("CO2(tCO2)", "Medida de CO₂ da fonte; a unidade requer confirmação."),
-            ("Lagging_Current_Power_Factor", "Fator de potência atrasado, de 0 a 100%."),
-            ("Leading_Current_Power_Factor", "Fator de potência adiantado, de 0 a 100%."),
-            ("NSM", "Segundos transcorridos desde a meia-noite."),
-            ("WeekStatus", "Indica dia útil ou fim de semana."),
-            ("Day_of_week", "Dia da semana associado ao intervalo."),
-            ("Load_Type", "Categoria de carga da fonte, usada como referência externa."),
-        ], columns=["Campo", "Significado"])
+        dictionary = pd.DataFrame(
+            [
+                ("date", "Fim do intervalo de medição; a meia-noite é corrigida na preparação."),
+                ("Usage_kWh", "Energia ativa consumida no intervalo, em kWh."),
+                ("Lagging_Current_Reactive.Power_kVarh", "Energia reativa atrasada, em kVarh."),
+                ("Leading_Current_Reactive_Power_kVarh", "Energia reativa adiantada, em kVarh."),
+                ("CO2(tCO2)", "Medida de CO₂ da fonte; a unidade requer confirmação."),
+                ("Lagging_Current_Power_Factor", "Fator de potência atrasado, de 0 a 100%."),
+                ("Leading_Current_Power_Factor", "Fator de potência adiantado, de 0 a 100%."),
+                ("NSM", "Segundos transcorridos desde a meia-noite."),
+                ("WeekStatus", "Indica dia útil ou fim de semana."),
+                ("Day_of_week", "Dia da semana associado ao intervalo."),
+                ("Load_Type", "Categoria de carga da fonte, usada como referência externa."),
+            ],
+            columns=["Campo", "Significado"],
+        )
         themed_dataframe(dictionary, hide_index=True, width="stretch")
         st.markdown(
             "**Descobertas da EDA:** a mediana de consumo é 7,60 kWh em dias úteis e "
@@ -734,15 +974,39 @@ def study_evidence(metrics: dict) -> None:
         threshold = metrics.get("anomalia", {}).get("limiar")
         if threshold is not None:
             st.caption(f"Limiar publicado: {threshold:.4f}. A taxa pode variar em outros períodos.")
-        alert_dictionary = pd.DataFrame([
-            ("Alerta bruto", "O escore é igual ou superior ao limiar, antes do filtro de transição."),
-            ("Fronteira de regime", "O regime difere do da leitura vizinha anterior ou seguinte, respeitando a continuidade temporal."),
-            ("Alerta mantido / filtrado", "O alerta bruto permanece após o filtro; é apresentado para investigação."),
-            ("Alerta suprimido", "O alerta bruto ocorre em uma fronteira e é retirado pelo filtro ativo; continua disponível para auditoria."),
-            ("Normal", "No painel, uma leitura com indicador filtrado falso recebe esse rótulo; isso não comprova ausência de falha."),
-            ("Atenção", "Rótulo de apresentação para um alerta mantido quando o artefato não informa severidade própria."),
-            ("Sem classificação", "O indicador necessário não está disponível; a leitura fica fora da taxa de alertas classificados."),
-        ], columns=["Termo", "Significado no projeto"])
+        alert_dictionary = pd.DataFrame(
+            [
+                (
+                    "Alerta bruto",
+                    "O escore é igual ou superior ao limiar, antes do filtro de transição.",
+                ),
+                (
+                    "Fronteira de regime",
+                    "O regime difere do da leitura vizinha anterior ou seguinte, respeitando a continuidade temporal.",
+                ),
+                (
+                    "Alerta mantido / filtrado",
+                    "O alerta bruto permanece após o filtro; é apresentado para investigação.",
+                ),
+                (
+                    "Alerta suprimido",
+                    "O alerta bruto ocorre em uma fronteira e é retirado pelo filtro ativo; continua disponível para auditoria.",
+                ),
+                (
+                    "Normal",
+                    "No painel, uma leitura com indicador filtrado falso recebe esse rótulo; isso não comprova ausência de falha.",
+                ),
+                (
+                    "Atenção",
+                    "Rótulo de apresentação para um alerta mantido quando o artefato não informa severidade própria.",
+                ),
+                (
+                    "Sem classificação",
+                    "O indicador necessário não está disponível; a leitura fica fora da taxa de alertas classificados.",
+                ),
+            ],
+            columns=["Termo", "Significado no projeto"],
+        )
         themed_dataframe(alert_dictionary, hide_index=True, width="stretch")
         st.markdown(
             "**Exemplo:** se uma leitura ultrapassa o limiar fora de uma fronteira, o alerta "
@@ -755,18 +1019,41 @@ def study_evidence(metrics: dict) -> None:
         )
     with regimes_tab:
         st.markdown("**Regimes elétricos identificados pelo K-Means**")
-        themed_dataframe(pd.DataFrame([
-            ("Ocioso indutivo", "Baixo consumo com características indutivas; associado a períodos longos de baixa atividade."),
-            ("Ocioso capacitivo", "Baixo consumo com características capacitivas; observado também em pausas de produção."),
-            ("Produção", "Perfil de maior consumo elétrico, interpretado como atividade produtiva."),
-        ], columns=["Regime", "Interpretação"]), hide_index=True, width="stretch")
+        themed_dataframe(
+            pd.DataFrame(
+                [
+                    (
+                        "Ocioso indutivo",
+                        "Baixo consumo com características indutivas; associado a períodos longos de baixa atividade.",
+                    ),
+                    (
+                        "Ocioso capacitivo",
+                        "Baixo consumo com características capacitivas; observado também em pausas de produção.",
+                    ),
+                    (
+                        "Produção",
+                        "Perfil de maior consumo elétrico, interpretado como atividade produtiva.",
+                    ),
+                ],
+                columns=["Regime", "Interpretação"],
+            ),
+            hide_index=True,
+            width="stretch",
+        )
         st.caption("Os nomes são interpretações e precisam de validação operacional.")
         st.markdown("**Tipos de carga da fonte — `Load_Type`**")
-        themed_dataframe(pd.DataFrame([
-            ("Light_Load", "Categoria de carga leve."),
-            ("Medium_Load", "Categoria de carga média."),
-            ("Maximum_Load", "Categoria de carga máxima."),
-        ], columns=["Rótulo", "Significado"]), hide_index=True, width="stretch")
+        themed_dataframe(
+            pd.DataFrame(
+                [
+                    ("Light_Load", "Categoria de carga leve."),
+                    ("Medium_Load", "Categoria de carga média."),
+                    ("Maximum_Load", "Categoria de carga máxima."),
+                ],
+                columns=["Rótulo", "Significado"],
+            ),
+            hide_index=True,
+            width="stretch",
+        )
         st.caption(
             "A relação com o calendário é compatível com faixas tarifárias, mas a origem dos "
             "rótulos e eventual validação humana por leitura não foram confirmadas. Os tipos "
@@ -837,8 +1124,11 @@ de confirmação operacional, e três grupos não garantem representar todos os 
             st.caption("Distribuição dos tipos de carga originais no período selecionado")
             for column, (label, name) in zip(
                 st.columns(3),
-                (("Carga leve", "Light_Load"), ("Carga média", "Medium_Load"),
-                 ("Carga máxima", "Maximum_Load")),
+                (
+                    ("Carga leve", "Light_Load"),
+                    ("Carga média", "Medium_Load"),
+                    ("Carga máxima", "Maximum_Load"),
+                ),
             ):
                 column.metric(label, f"{load_counts.get(name, 0):,}".replace(",", "."))
         else:
@@ -868,7 +1158,9 @@ de confirmação operacional, e três grupos não garantem representar todos os 
 
 def models_view(metrics: dict) -> None:
     st.subheader("Modelos e avaliação")
-    st.caption("Cada modelo responde a uma pergunta diferente. O tipo de carga exibido nas tabelas é um rótulo da fonte, não uma previsão do K-Means.")
+    st.caption(
+        "Cada modelo responde a uma pergunta diferente. O tipo de carga exibido nas tabelas é um rótulo da fonte, não uma previsão do K-Means."
+    )
     left, right = st.columns(2)
     with left, st.container(border=True):
         st.markdown("#### K-Means · regimes")
@@ -934,7 +1226,9 @@ def models_view(metrics: dict) -> None:
 
 def scenario_view(audit: pd.DataFrame, versions: tuple[int, ...]) -> None:
     st.subheader("Laboratório de cenários")
-    st.caption("Defina um período, gere ou carregue as leituras e observe a resposta dos modelos ao longo do tempo.")
+    st.caption(
+        "Defina um período, gere ou carregue as leituras e observe a resposta dos modelos ao longo do tempo."
+    )
     st.warning(
         "Simulação de sensibilidade: combinações artificiais podem não ser fisicamente possíveis e não são falhas confirmadas."
     )
@@ -978,15 +1272,20 @@ def scenario_view(audit: pd.DataFrame, versions: tuple[int, ...]) -> None:
             synthetic_seed = st.number_input("Semente aleatória", min_value=0, value=42, step=1)
             timeline_days = [generated_period[0], generated_period[1]]
             validation_only = False
-            st.caption("Série sintética: útil para teste de sensibilidade e calendário; não substitui dados reais de outro ano.")
+            st.caption(
+                "Série sintética: útil para teste de sensibilidade e calendário; não substitui dados reais de outro ano."
+            )
         if source_choice.startswith("CSV"):
             upload = st.file_uploader(
-                "CSV histórico de outro ano", type="csv",
+                "CSV histórico de outro ano",
+                type="csv",
                 key="generalization_csv",
                 help="Envie o layout UCI original ou colunas snake_case. O arquivo deve ter leituras consecutivas de 15 minutos e não é usado para retreinar o modelo.",
             )
             if upload is None:
-                st.info("Envie um CSV de outro ano para avaliar a generalização do modelo congelado.")
+                st.info(
+                    "Envie um CSV de outro ano para avaliar a generalização do modelo congelado."
+                )
                 return
             try:
                 timeline_frame = prepare_generalization_frame(pd.read_csv(upload))
@@ -1000,21 +1299,33 @@ def scenario_view(audit: pd.DataFrame, versions: tuple[int, ...]) -> None:
                 return
         with st.form("timeline_scenario_form"):
             initial_end = min(timeline_days[-1], timeline_days[0] + timedelta(days=2))
+            period: tuple[date, date]
             if source_choice.startswith("Gerar"):
-                period = generated_period
+                period = (timeline_days[0], timeline_days[-1])
                 st.caption(f"Período do replay: {period[0]:%d/%m/%Y} a {period[1]:%d/%m/%Y}")
             else:
-                period = st.date_input(
-                    "Período do replay", value=(timeline_days[0], initial_end), min_value=timeline_days[0], max_value=timeline_days[-1],
+                selected_period = st.date_input(
+                    "Período do replay",
+                    value=(timeline_days[0], initial_end),
+                    min_value=timeline_days[0],
+                    max_value=timeline_days[-1],
                     key=f"timeline_period_{source_choice}_{timeline_days[0]}_{timeline_days[-1]}",
-                    help="O período deve estar dentro das datas disponíveis na fonte selecionada."
+                    help="O período deve estar dentro das datas disponíveis na fonte selecionada.",
                 )
+                if not isinstance(selected_period, tuple) or len(selected_period) != 2:
+                    st.info("Selecione a data inicial e final do replay.")
+                    return
+                period = (selected_period[0], selected_period[1])
             a, b, c = st.columns(3)
             usage_change = a.number_input("Variação no consumo (%)", value=20.0, step=5.0)
-            reactive_change = b.number_input("Variação na reativa adiantada (%)", value=0.0, step=5.0)
+            reactive_change = b.number_input(
+                "Variação na reativa adiantada (%)", value=0.0, step=5.0
+            )
             factor_change = c.number_input("Variação no fator atrasado (%)", value=0.0, step=5.0)
             max_frames = st.select_slider(
-                "Resolução da animação", options=[48, 96, 192, 384], value=96,
+                "Resolução da animação",
+                options=[48, 96, 192, 384],
+                value=96,
                 help="Mais quadros preservam mais leituras, mas tornam o replay mais lento.",
             )
             run_timeline = st.form_submit_button("Carregar dados para simulação", type="primary")
@@ -1028,12 +1339,21 @@ def scenario_view(audit: pd.DataFrame, versions: tuple[int, ...]) -> None:
                             prepared, start=period[0], end=period[1], seed=synthetic_seed
                         )
                     bundle = ArtifactStore().model()
-                    supervised_path = PREPARED_PATH.parent.parent.parent / "models" / "supervised_load_type.joblib"
-                    supervised_model = joblib.load(supervised_path) if usable(audit, "Modelo supervisionado") and supervised_path.exists() else None
+                    supervised_path = (
+                        PREPARED_PATH.parent.parent.parent
+                        / "models"
+                        / "supervised_load_type.joblib"
+                    )
+                    supervised_model = (
+                        joblib.load(supervised_path)
+                        if usable(audit, "Modelo supervisionado") and supervised_path.exists()
+                        else None
+                    )
                     output = timeline_scenario(
                         bundle,
                         timeline_frame,
-                        start=period[0], end=period[1],
+                        start=period[0],
+                        end=period[1],
                         variations={
                             pp.USAGE: usage_change,
                             pp.LEADING_KVARH: reactive_change,
@@ -1043,7 +1363,10 @@ def scenario_view(audit: pd.DataFrame, versions: tuple[int, ...]) -> None:
                         supervised_model=supervised_model,
                     )
                     st.session_state["timeline_scenario_results"] = (
-                        output, bundle.anomaly_threshold, max_frames, source_choice
+                        output,
+                        bundle.anomaly_threshold,
+                        max_frames,
+                        source_choice,
                     )
                 except (OSError, ValueError, KeyError, TypeError) as error:
                     st.error(f"Não foi possível executar o replay: {error}")
@@ -1064,7 +1387,9 @@ def scenario_view(audit: pd.DataFrame, versions: tuple[int, ...]) -> None:
             predicted_counts = output["tipo_carga_previsto"].value_counts()
             for column, label in zip(st.columns(3), ("Light_Load", "Medium_Load", "Maximum_Load")):
                 column.metric(label, int(predicted_counts.get(label, 0)))
-            st.caption("Previsões para as leituras simuladas, no período completo. A comparação com o rótulo original é descritiva, especialmente quando os valores foram alterados.")
+            st.caption(
+                "Previsões para as leituras simuladas, no período completo. A comparação com o rótulo original é descritiva, especialmente quando os valores foram alterados."
+            )
         else:
             st.info("Modelo supervisionado indisponível. Execute o notebook 03 para publicá-lo.")
         if "tipo_carga_referencia" in output and output["tipo_carga_referencia"].notna().any():
@@ -1076,19 +1401,36 @@ def scenario_view(audit: pd.DataFrame, versions: tuple[int, ...]) -> None:
             missing_load = int(output["tipo_carga_referencia"].isna().sum())
             if missing_load:
                 st.caption(f"{missing_load} leituras sem tipo de carga de referência.")
-            st.caption("Contagens dos rótulos originais, não previsões do KNN. As alterações simuladas não recalculam esses rótulos.")
+            st.caption(
+                "Contagens dos rótulos originais, não previsões do KNN. As alterações simuladas não recalculam esses rótulos."
+            )
         else:
-            st.caption("A fonte selecionada não fornece tipos de carga de referência para comparação.")
+            st.caption(
+                "A fonte selecionada não fornece tipos de carga de referência para comparação."
+            )
         with st.container(border=True):
             st.markdown("#### Reprodução sincronizada")
-            st.caption("Os gráficos e a tabela acumulam as leituras até o instante selecionado. O traço pontilhado indica o limiar de anomalia.")
+            st.caption(
+                "Os gráficos e a tabela acumulam as leituras até o instante selecionado. O traço pontilhado indica o limiar de anomalia."
+            )
             _, chart_column, _ = st.columns([0.35, 11.3, 0.35])
             with chart_column:
-                st.plotly_chart(replay_figure(output, threshold, int(max_frames)), width="stretch", theme=None)
-            st.caption("Os clusters são uma projeção em duas variáveis; o modelo considera outras características. Os indicadores acima representam o período completo.")
+                st.plotly_chart(
+                    replay_figure(output, threshold, int(max_frames)), width="stretch", theme=None
+                )
+            st.caption(
+                "Os clusters são uma projeção em duas variáveis; o modelo considera outras características. Os indicadores acima representam o período completo."
+            )
         if "tipo_carga_referencia" in output and output["tipo_carga_referencia"].notna().any():
-            st.caption("O tipo de carga de referência está disponível no CSV para download; é um rótulo tarifário distinto do regime previsto.")
-        st.download_button("Baixar replay em CSV", output.to_csv(index=False).encode("utf-8-sig"), "replay_cenario.csv", "text/csv")
+            st.caption(
+                "O tipo de carga de referência está disponível no CSV para download; é um rótulo tarifário distinto do regime previsto."
+            )
+        st.download_button(
+            "Baixar replay em CSV",
+            output.to_csv(index=False).encode("utf-8-sig"),
+            "replay_cenario.csv",
+            "text/csv",
+        )
 
 
 def artifacts_view(audit: pd.DataFrame, versions: tuple[int, ...]) -> None:
@@ -1126,6 +1468,8 @@ def artifacts_view(audit: pd.DataFrame, versions: tuple[int, ...]) -> None:
                 )
         except (OSError, ValueError, TypeError, KeyError) as error:
             st.error(f"Não foi possível ler os metadados do notebook 02: {error}")
+
+
 def select_page(page_name: str, section_name: str | None = None) -> None:
     st.session_state["navigation_page"] = page_name
     if section_name is not None:
@@ -1139,22 +1483,36 @@ page = st.session_state.get("navigation_page", "Apresentação do projeto")
 section = st.session_state.get("navigation_section", "Dados e descobertas")
 st.sidebar.markdown('<div class="nav-label">NAVEGAÇÃO</div>', unsafe_allow_html=True)
 st.sidebar.button(
-    "📋  Apresentação do projeto", key="nav_project", width="stretch",
+    "📋  Apresentação do projeto",
+    key="nav_project",
+    width="stretch",
     type="primary" if page == "Apresentação do projeto" else "tertiary",
-    on_click=select_page, args=("Apresentação do projeto",),
+    on_click=select_page,
+    args=("Apresentação do projeto",),
 )
 with st.sidebar.expander("📊  Visão geral", expanded=page == "Visão geral"):
-    for label in ("Dados e descobertas", "Modelos e avaliação", "Consumo e regimes", "Leituras e alertas"):
+    for label in (
+        "Dados e descobertas",
+        "Modelos e avaliação",
+        "Consumo e regimes",
+        "Leituras e alertas",
+    ):
         st.button(
-            label, key=f"nav_{label}", width="stretch",
+            label,
+            key=f"nav_{label}",
+            width="stretch",
             type="primary" if page == "Visão geral" and section == label else "tertiary",
-            on_click=select_page, args=("Visão geral", label),
+            on_click=select_page,
+            args=("Visão geral", label),
         )
 for label, icon in (("Cenários", "🧪"), ("Artefatos", "📁")):
     st.sidebar.button(
-        f"{icon}  {label}", key=f"nav_{label}", width="stretch",
+        f"{icon}  {label}",
+        key=f"nav_{label}",
+        width="stretch",
         type="primary" if page == label else "tertiary",
-        on_click=select_page, args=(label,),
+        on_click=select_page,
+        args=(label,),
     )
 st.sidebar.divider()
 versions = artifact_versions()

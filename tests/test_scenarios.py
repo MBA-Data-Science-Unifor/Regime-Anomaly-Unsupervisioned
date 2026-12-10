@@ -92,15 +92,30 @@ def test_timeline_scenario_replays_interval_without_changing_source() -> None:
 def test_generalization_frame_accepts_another_year_without_assigning_project_split() -> None:
     raw = pd.DataFrame(
         {
-            "date": pd.date_range("2020-01-01 00:15", periods=4, freq="15min").strftime("%d/%m/%Y %H:%M"),
-            pp.USAGE: 10.0, pp.LAGGING_KVARH: 2.0, pp.LEADING_KVARH: 2.0, pp.CO2: 0.0,
-            pp.LAGGING_PF: 90.0, pp.LEADING_PF: 90.0, pp.NSM: [900, 1800, 2700, 3600],
-            pp.WEEK_STATUS: "Weekday", pp.DAY_OF_WEEK: "Wednesday",
+            "date": pd.date_range("2020-01-01 00:15", periods=4, freq="15min").strftime(
+                "%d/%m/%Y %H:%M"
+            ),
+            pp.USAGE: 10.0,
+            pp.LAGGING_KVARH: 2.0,
+            pp.LEADING_KVARH: 2.0,
+            pp.CO2: 0.0,
+            pp.LAGGING_PF: 90.0,
+            pp.LEADING_PF: 90.0,
+            pp.NSM: [900, 1800, 2700, 3600],
+            pp.WEEK_STATUS: "Weekday",
+            pp.DAY_OF_WEEK: "Wednesday",
         }
     )
     prepared = prepare_generalization_frame(raw)
     assert prepared[pp.SPLIT_COLUMN].eq("generalization").all()
-    result = timeline_scenario(FakeBundle(), prepared, start="2020-01-01", end="2020-01-01", variations={}, validation_only=False)
+    result = timeline_scenario(
+        FakeBundle(),
+        prepared,
+        start="2020-01-01",
+        end="2020-01-01",
+        variations={},
+        validation_only=False,
+    )
     assert len(result) == 4
 
 

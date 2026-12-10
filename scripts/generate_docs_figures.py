@@ -94,9 +94,8 @@ def correlation_figure(frame: pd.DataFrame) -> None:
 
 def month_hour_figure(frame: pd.DataFrame) -> None:
     dated = frame.assign(date=pd.to_datetime(frame["date"], dayfirst=True))
-    profile = (
-        dated.assign(month=dated["date"].dt.month, hour=dated["date"].dt.hour)
-        .pivot_table(index="month", columns="hour", values="Usage_kWh", aggfunc="mean")
+    profile = dated.assign(month=dated["date"].dt.month, hour=dated["date"].dt.hour).pivot_table(
+        index="month", columns="hour", values="Usage_kWh", aggfunc="mean"
     )
     figure, axis = plt.subplots(figsize=(12.8, 5.8))
     sns.heatmap(
@@ -105,7 +104,9 @@ def month_hour_figure(frame: pd.DataFrame) -> None:
         cbar_kws={"label": "Mean consumption / Consumo médio (kWh)"},
         ax=axis,
     )
-    axis.set_title("Mean consumption by month and hour / Consumo médio por mês e hora", weight="bold")
+    axis.set_title(
+        "Mean consumption by month and hour / Consumo médio por mês e hora", weight="bold"
+    )
     axis.set_xlabel("Hour / Hora")
     axis.set_ylabel("Month / Mês")
     save(figure, "consumption-month-hour.png")
@@ -135,7 +136,9 @@ def kmeans_figure() -> None:
     axes[1].set_title("Silhouette diagnostic / Diagnóstico de silhueta", weight="bold")
     axes[1].set_ylabel("Mean silhouette / Silhueta média")
     for axis in axes:
-        axis.axvline(3, color=PALETTE["red"], linestyle="--", label="Problem hypothesis / Hipótese: K=3")
+        axis.axvline(
+            3, color=PALETTE["red"], linestyle="--", label="Problem hypothesis / Hipótese: K=3"
+        )
         axis.set_xlabel("Number of clusters / Número de clusters (K)")
         axis.grid(alpha=0.2)
         axis.legend()
