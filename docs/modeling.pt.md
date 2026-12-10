@@ -39,6 +39,10 @@ de 0,823 da modelagem posterior.
 
 ## Comparação na validação
 
+![Comparação dos candidatos de regime no notebook 03](assets/images/notebook-03-model-comparison.png)
+
+*Figura — Comparação de candidatos, saída armazenada do notebook 03. As métricas devem ser lidas junto com a tabela e o protocolo abaixo.*
+
 | Conjunto de variáveis | Candidato | Silhueta | ARI de bootstrap | ARI temporal |
 | --- | --- | --- | --- | --- |
 | regime | **kmeans** | **0,823** | **0,999** | **0,999** |

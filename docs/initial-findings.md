@@ -100,7 +100,7 @@ These checks were addressed in [Data Preparation](data-preparation.md),
 | Notebook | Evidence currently available | Interpretation status |
 | --- | --- | --- |
 | `01_EDA.ipynb` | data audit, distributions, calendar profiles, correlations, PCA/t-SNE, K-Means, GMM, and Isolation Forest | exploratory |
-| `02_Preprocessing.ipynb` | exploratory comparison summary, published temporal protocol, fitted preprocessing, and exported artifacts | protocol documented; decisions pending team approval |
+| `02_preprocessing.ipynb` | data quality, temporal protocol, transformations, and exported artifacts | protocol documented; decisions pending team approval |
 | `03_Modeling.ipynb` | candidate comparison, final evaluation, anomaly detection, and transition filter v1.1 | published model result |
 
 The stored EDA execution also reports no duplicated timestamps, a constant 15-minute
@@ -109,39 +109,12 @@ are 7.60 kWh for consumption and 5.80 kVarh for lagging reactive energy, compare
 3.46 kWh and 3.02 kVarh on weekends. These are descriptive operating patterns, not
 causal explanations.
 
-## Preprocessing notebook impressions
+## Preparation documented in notebook 02
 
-The exploratory summary in `02_Preprocessing.ipynb` records the earlier chronological 80/20 split:
-training runs from 2018-01-01 through 2018-10-19, and testing runs from 2018-10-20
-through 2018-12-31.
-
-| Feature configuration | Silhouette | ARI against the external categories |
-| --- | ---: | ---: |
-| Numeric baseline | 0.6361 | 0.3482 |
-| Numeric + hour + month | 0.6361 | 0.3482 |
-| Numeric + `Day_of_week` | 0.4680 | 0.3476 |
-| Numeric + `Day_of_week` + PCA 90% | 0.5409 | 0.3478 |
-
-![Comparison of stored preprocessing diagnostics](assets/images/preprocessing-diagnostics.png)
-
-*Figure 4 — Scores stored by notebook 02. The chart makes the selection tension visible:
-the numeric baseline has the highest silhouette, while external ARI changes very little
-among the tested configurations.*
-
-The fitted PCA pipeline retains six components for 90% explained variance and reports a
-maximum inter-component correlation of 0.0 after rounding. Across subsamples, the final
-three-cluster configuration reports ARI stability of 0.9983 ± 0.0015, which is strong
-evidence of repeatability for that specific pipeline and sample protocol.
-
-The excluded reporting variables still distinguish the fitted clusters: mean CO2 varies
-from 0.000 to 0.031 tCO2, while mean leading power factor varies from approximately
-38.716 to 99.991. This supports post-fit interpretation, but does not establish causal or
-business validity.
-
-!!! note "Historical exploratory comparison"
-    These 80/20 scores document the earlier exploration only. The published selection
-    uses notebook 03's chronological train/validation/test protocol: K-Means on
-    electrical features obtains validation silhouette 0.823 and bootstrap ARI 0.999.
+Notebook 02 records timestamp repair, the chronological train/validation/test split,
+redundancy analysis, and feature transformations. Notebook 03 compares regime
+configurations and selects the final model. See [Data Preparation](data-preparation.md)
+and [Modeling](modeling.md).
 
 ## Published modeling result
 

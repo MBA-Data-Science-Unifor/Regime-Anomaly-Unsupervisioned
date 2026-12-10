@@ -1,13 +1,11 @@
 # Data Preparation
 
-Preparation is documented in `artifacts/notebooks/02_Preprocessing.ipynb`. It summarizes the exploratory feature comparison and records the protocol used by the published model (notebook 03); both parts share `src/regime_anomaly/preprocessing.py`.
+Preparation is documented in `artifacts/notebooks/02_preprocessing.ipynb`. It records data quality, transformations, and the protocol used by the model published in notebook 03; both share `src/regime_anomaly/preprocessing.py`.
 
 !!! warning "Proposed decisions"
-    The choices below are evidence-based proposals pending team approval. The two
-    exploratory comparison and the published protocol point to the same conclusion:
-    electrical variables alone form the primary regime feature set. The final K-Means
-    validation silhouette is 0.823; the exploratory 80/20 result (0.636) is context,
-    not the publication criterion.
+    The choices below are evidence-based proposals pending team approval. Notebook 03
+    compares candidates and selects electrical variables for the primary regime feature
+    set; the K-Means validation silhouette is 0.823.
 
 ## Pipeline
 
@@ -48,9 +46,12 @@ Preparation is documented in `artifacts/notebooks/02_Preprocessing.ipynb`. It su
 - **Drift exists.** Median usage is about 23% lower in validation than in training, so
   validation also measures temporal robustness.
 
-The score comparison used during this experimental selection is published in
-[Initial Findings](initial-findings.md) and can be regenerated from the stored notebook
-output with `python scripts/generate_docs_figures.py`.
+The figure below comes from notebook 02's transformation cell. It shows distributions
+before and after transformation; model and feature-set comparison is in [Modeling](modeling.md).
+
+![Distributions before and after transformation in notebook 02](assets/images/notebook-02-transformations.png)
+
+*Figure — Electrical feature transformations, stored output from notebook 02.*
 
 ## Leakage boundary
 

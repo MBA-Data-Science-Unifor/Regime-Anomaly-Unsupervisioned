@@ -1,13 +1,11 @@
 # Preparação dos Dados
 
-A preparação está documentada em `artifacts/notebooks/02_Preprocessing.ipynb`. Ele resume a comparação exploratória de variáveis e registra o protocolo usado pelo modelo publicado (notebook 03); as duas partes compartilham `src/regime_anomaly/preprocessing.py`.
+A preparação está documentada em `artifacts/notebooks/02_preprocessing.ipynb`. Ele registra a qualidade dos dados, as transformações e o protocolo usado pelo modelo publicado no notebook 03; ambos compartilham `src/regime_anomaly/preprocessing.py`.
 
 !!! warning "Decisões propostas"
     As escolhas abaixo são propostas baseadas em evidências que aguardam aprovação da
-    equipe. A comparação exploratória e o protocolo publicado chegam à mesma conclusão:
-    apenas as variáveis elétricas formam o conjunto principal de regimes. A silhueta
-    final do K-Means na validação é 0,823; o resultado exploratório 80/20 (0,636) é
-    contexto, não critério de publicação.
+    equipe. O notebook 03 compara os candidatos e seleciona variáveis elétricas para o
+    conjunto principal de regimes; a silhueta do K-Means na validação é 0,823.
 
 ## Pipeline
 
@@ -54,9 +52,13 @@ A preparação está documentada em `artifacts/notebooks/02_Preprocessing.ipynb`
 - **Existe desvio.** O consumo mediano é cerca de 23% menor na validação do que no
   treino, de modo que a validação também mede a robustez temporal.
 
-A comparação de escores usada durante esta seleção experimental está publicada em
-[Descobertas iniciais](initial-findings.md) e pode ser regenerada a partir da saída
-armazenada do notebook com `python scripts/generate_docs_figures.py`.
+O gráfico abaixo é a saída da célula de transformações do notebook 02. Ele mostra as
+distribuições antes e depois das transformações; a comparação dos modelos e conjuntos
+de variáveis está em [Modelagem](modeling.md).
+
+![Distribuições antes e depois das transformações no notebook 02](assets/images/notebook-02-transformations.png)
+
+*Figura — Transformações das variáveis elétricas, saída armazenada do notebook 02.*
 
 ## Limite contra vazamento
 

@@ -142,46 +142,6 @@ def kmeans_figure() -> None:
     save(figure, "kmeans-diagnostics.png")
 
 
-def preprocessing_figure() -> None:
-    output = notebook_output(NOTEBOOKS / "02_Preprocessing.ipynb", 14)
-    matches = re.findall(
-        r"Name:\s*(.*?)\s*\|\s*Silhouette:\s*([0-9.]+)\|\s*ARI:\s*([0-9.]+)",
-        output,
-    )
-    if not matches:
-        raise ValueError("Preprocessing diagnostics were not found in notebook 02 cell 13")
-    diagnostics = pd.DataFrame(matches, columns=["configuration", "silhouette", "ari"])
-    diagnostics[["silhouette", "ari"]] = diagnostics[["silhouette", "ari"]].astype(float)
-    labels = ["Numeric", "+ hour", "+ month", "+ hour + month", "+ weekday", "+ weekday + PCA90"]
-    if len(labels) != len(diagnostics):
-        raise ValueError("Unexpected number of preprocessing configurations")
-
-    figure, axis = plt.subplots(figsize=(12.8, 5.2))
-    positions = range(len(diagnostics))
-    width = 0.38
-    axis.bar(
-        [position - width / 2 for position in positions],
-        diagnostics["silhouette"],
-        width,
-        label="Silhouette / Silhueta",
-        color=PALETTE["blue"],
-    )
-    axis.bar(
-        [position + width / 2 for position in positions],
-        diagnostics["ari"],
-        width,
-        label="External ARI / ARI externo",
-        color=PALETTE["orange"],
-    )
-    axis.set_xticks(list(positions), labels, rotation=18, ha="right")
-    axis.set_ylim(0, 0.7)
-    axis.set_ylabel("Score / Escore")
-    axis.set_title("Stored preprocessing diagnostics / Diagnósticos armazenados do pré-processamento", weight="bold")
-    axis.grid(axis="y", alpha=0.2)
-    axis.legend()
-    save(figure, "preprocessing-diagnostics.png")
-
-
 def anomaly_tracking_figure() -> None:
     """Publish the post-hoc regime distribution of Isolation Forest signals."""
     source = ROOT / "artifacts" / "tables" / "tracking_anomalias_por_load_type.csv"
@@ -223,7 +183,6 @@ def main() -> None:
     correlation_figure(frame)
     month_hour_figure(frame)
     kmeans_figure()
-    preprocessing_figure()
     anomaly_tracking_figure()
 
 

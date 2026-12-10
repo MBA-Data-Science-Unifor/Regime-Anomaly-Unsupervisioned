@@ -21,6 +21,10 @@ match between the notebook and inference lives in `src/regime_anomaly/modeling.p
 
 ## Comparison on validation
 
+![Regime candidate comparison in notebook 03](assets/images/notebook-03-model-comparison.png)
+
+*Figure — Candidate comparison, stored output from notebook 03. Read the metrics alongside the table and protocol below.*
+
 | Feature set | Candidate | Silhouette | Bootstrap ARI | Temporal ARI |
 | --- | --- | --- | --- | --- |
 | regime | **kmeans** | **0.823** | **0.999** | **0.999** |

@@ -157,6 +157,10 @@ o limiar, equalizar taxas entre classes nem transformar um alerta em falha confi
 
 ## Filtro de transição (modelo v1.1)
 
+![Alertas antes e depois do filtro de transição no notebook 03](assets/images/notebook-03-transition-filter.png)
+
+*Figura — Contagem de alertas antes e depois do filtro, saída armazenada do notebook 03.*
+
 A seção 10 do notebook 03 suprime os alertas nas fronteiras de regime, mantendo o limiar da v1.0. A
 regra de decisão exigia que os alertas de fronteira fossem pelo menos 3× a participação
 das leituras de fronteira na validação; o aumento observado foi de 9,5×. A regra foi

@@ -83,6 +83,10 @@ equalize class rates, or turn an alert into a confirmed failure.
 
 ## Transition filter (model v1.1)
 
+![Alerts before and after transition filtering in notebook 03](assets/images/notebook-03-transition-filter.png)
+
+*Figure — Alert counts before and after filtering, stored output from notebook 03.*
+
 Section 10 of notebook 03 suppresses alerts on regime boundaries, keeping the v1.0 threshold. The
 decision rule required boundary alerts to be at least 3× the boundary reading share on
 validation; the observed lift was 9.5×. The rule was written after retrospective review had

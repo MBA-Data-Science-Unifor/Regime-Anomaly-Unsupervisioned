@@ -102,7 +102,7 @@ Essas verificações foram tratadas em [Preparação dos dados](data-preparation
 | Notebook | Evidência disponível atualmente | Situação da interpretação |
 | --- | --- | --- |
 | `01_EDA.ipynb` | auditoria dos dados, distribuições, perfis de calendário, correlações, PCA/t-SNE, K-Means, GMM e Isolation Forest | exploratória |
-| `02_Preprocessing.ipynb` | síntese exploratória, protocolo temporal publicado, pré-processamento ajustado e artefatos exportados | protocolo documentado; decisões pendentes de aprovação da equipe |
+| `02_preprocessing.ipynb` | qualidade dos dados, protocolo temporal, transformações e artefatos exportados | protocolo documentado; decisões pendentes de aprovação da equipe |
 | `03_Modeling.ipynb` | comparação de candidatos, avaliação final, anomalias e filtro de transições v1.1 | resultado de modelo publicado |
 
 A execução armazenada da EDA também informa ausência de timestamps duplicados, intervalo
@@ -111,38 +111,12 @@ constante de 15 minutos e picos recorrentes de atividade aproximadamente entre 9
 reativa atrasada, contra 3,46 kWh e 3,02 kVarh nos fins de semana. Esses são padrões
 operacionais descritivos, não explicações causais.
 
-## Impressões do notebook de pré-processamento
+## Preparação documentada no notebook 02
 
-A síntese exploratória em `02_Preprocessing.ipynb` registra a divisão cronológica 80/20 anterior: o
-treinamento vai de 01/01/2018 a 19/10/2018 e o teste vai de 20/10/2018 a 31/12/2018.
-
-| Configuração de variáveis | Silhueta | ARI contra as categorias externas |
-| --- | ---: | ---: |
-| Baseline numérico | 0,6361 | 0,3482 |
-| Numéricas + hora + mês | 0,6361 | 0,3482 |
-| Numéricas + `Day_of_week` | 0,4680 | 0,3476 |
-| Numéricas + `Day_of_week` + PCA 90% | 0,5409 | 0,3478 |
-
-![Comparação dos diagnósticos armazenados do pré-processamento](assets/images/preprocessing-diagnostics.png)
-
-*Figura 4 — Escores armazenados pelo notebook 02. O gráfico torna visível a tensão da
-seleção: o baseline numérico possui a maior silhueta, enquanto o ARI externo varia muito
-pouco entre as configurações testadas.*
-
-O pipeline PCA ajustado mantém seis componentes para explicar 90% da variância e informa
-correlação máxima entre componentes igual a 0,0 após arredondamento. Entre subamostras, a
-configuração final com três grupos apresenta estabilidade ARI de 0,9983 ± 0,0015, uma
-forte evidência de repetibilidade para esse pipeline e protocolo de amostragem específicos.
-
-As variáveis de reporte excluídas do ajuste ainda distinguem os grupos: a média de CO2
-varia de 0,000 a 0,031 tCO2, enquanto a média do fator de potência adiantado varia de
-aproximadamente 38,716 a 99,991. Isso apoia a interpretação posterior ao ajuste, mas não
-estabelece validade causal ou de negócio.
-
-!!! note "Comparação exploratória histórica"
-    Esses escores 80/20 documentam apenas a exploração anterior. A seleção publicada
-    usa o protocolo cronológico treino/validação/teste do notebook 03: K-Means com
-    variáveis elétricas obteve silhueta 0,823 e ARI de bootstrap 0,999 na validação.
+O notebook 02 registra a correção dos horários, a divisão cronológica em treino,
+validação e teste, a análise de redundância e as transformações das variáveis. A
+comparação das configurações de regime e a seleção final são feitas no notebook 03.
+Veja [Preparação dos dados](data-preparation.md) e [Modelagem](modeling.md).
 
 ## Resultado publicado da modelagem
 

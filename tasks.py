@@ -4,7 +4,7 @@ from invoke import task
 
 NOTEBOOKS = (
     "01_EDA",
-    "02_Preprocessing",
+    "02_preprocessing",
     "03_Modeling",
 )
 

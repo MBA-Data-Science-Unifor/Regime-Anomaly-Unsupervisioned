@@ -28,7 +28,7 @@ de todos os estados possíveis da operação.
 
 ## Estado atual
 
-- EDA (`01_EDA.ipynb`), pré-processamento (`02_Preprocessing.ipynb`) e modelagem (`03_Modeling.ipynb`) implementados e
+- EDA (`01_EDA.ipynb`), pré-processamento (`02_preprocessing.ipynb`) e modelagem (`03_Modeling.ipynb`) implementados e
   executáveis em sequência;
 - modelo selecionado por protocolo fixado antes dos resultados: **K-Means com três
   regimes** usando só variáveis elétricas — ocioso indutivo, ocioso capacitivo e produção;
@@ -63,7 +63,7 @@ não são falhas confirmadas.
 ## Notebooks
 
 1. `01_EDA.ipynb`: qualidade, distribuições, relações, PCA, t-SNE e baselines não supervisionados;
-2. `02_Preprocessing.ipynb`: síntese da comparação exploratória e protocolo publicado — correção de timestamps, partição treino / validação / teste, conjuntos de features e transformações;
+2. `02_preprocessing.ipynb`: qualidade dos dados e protocolo publicado — correção de timestamps, partição treino / validação / teste, conjuntos de variáveis e transformações;
 3. `03_Modeling.ipynb`: seleciona os regimes, calibra o detector de anomalias, publica a versão v1.1 e avalia um KNN supervisionado para `Load_Type`;
 
 O notebook 03 compara também a concordância dos agrupamentos com `Load_Type` após o
