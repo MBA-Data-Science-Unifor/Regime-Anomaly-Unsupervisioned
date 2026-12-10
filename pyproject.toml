@@ -42,6 +42,9 @@ exclude = [
     "/.venv",
     "/.pytest_temp_ci",
     "/artifacts/ci_pytest_validation",
+    "/artifacts/verify_dashboard_escalated",
+    "/artifacts/verify_dashboard_tmp",
+    "/artifacts/test_tmp_run_*",
     "/artifacts/data/raw",
     "/site",
 ]

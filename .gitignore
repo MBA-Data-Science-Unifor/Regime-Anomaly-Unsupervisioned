@@ -53,6 +53,9 @@ coverage.xml
 .pytest_temp_ci/
 .uv-cache-ci/
 artifacts/ci_pytest_validation/
+artifacts/verify_dashboard_escalated/
+artifacts/verify_dashboard_tmp/
+artifacts/test_tmp_run_*/
 cover/
 
 # Translations
