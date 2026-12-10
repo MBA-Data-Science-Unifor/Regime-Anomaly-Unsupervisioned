@@ -50,6 +50,12 @@ coverage.xml
 *.lcov
 .hypothesis/
 .pytest_cache/
+.pytest_temp_ci/
+.uv-cache-ci/
+artifacts/ci_pytest_validation/
+artifacts/verify_dashboard_escalated/
+artifacts/verify_dashboard_tmp/
+artifacts/test_tmp_run_*/
 cover/
 
 # Translations
@@ -224,6 +230,7 @@ __marimo__/
 # Keep directory placeholders, but regenerate contents from the notebooks/pipeline.
 artifacts/data/raw/*
 !artifacts/data/raw/.gitkeep
+!artifacts/data/raw/Steel_industry_data.csv
 artifacts/data/processed/*
 !artifacts/data/processed/.gitkeep
 artifacts/images/*
@@ -243,3 +250,13 @@ artifacts/notebooks/.*.ipynb
 *.parquet
 *.feather
 *.onnx
+
+# Deployment artifact allowlist. Streamlit is read-only in production; keep only
+# its approved runtime snapshot and the model fixture used by integration tests.
+!artifacts/data/processed/analysis_results.csv
+!artifacts/data/processed/prepared_dataset.csv
+!artifacts/metadata/final_metrics.json
+!artifacts/metadata/preprocessing.json
+!artifacts/metadata/manifest.json
+!artifacts/models/final_model.joblib
+!artifacts/models/supervised_load_type.joblib

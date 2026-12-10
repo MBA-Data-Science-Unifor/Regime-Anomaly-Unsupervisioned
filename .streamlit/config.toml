@@ -1,0 +1,11 @@
+[server]
+# Reexecuta a aplicação em desenvolvimento quando o código-fonte é salvo.
+runOnSave = true
+
+[theme]
+base = "dark"
+primaryColor = "#B8943D"
+backgroundColor = "#18181B"
+secondaryBackgroundColor = "#27272A"
+textColor = "#F4F4F5"
+font = "sans serif"

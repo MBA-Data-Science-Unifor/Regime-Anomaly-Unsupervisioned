@@ -1,20 +1,35 @@
 # Generated artifacts
 
+## Production snapshot
+
+The versioned runtime allowlist is: `data/processed/analysis_results.csv`,
+`data/processed/prepared_dataset.csv`, `metadata/preprocessing.json`,
+`metadata/final_metrics.json`, `metadata/manifest.json`, and
+`models/final_model.joblib`, and `models/supervised_load_type.joblib`. Streamlit reads this complete set; the final model also
+enables the published-model integration test. Other generated files remain ignored.
+
+Notebook 03 also publishes `models/supervised_load_type.joblib` for experimental
+comparison in replay. It contains the training-fitted preprocessing and the KNN
+selected on validation; the manifest records its hash. The original `Load_Type`
+labels remain distinct from predictions and are not features of the regime model.
+
 This directory is the publication boundary between notebooks, reusable code, MkDocs,
 and Streamlit.
 
 | Path | Purpose |
 | --- | --- |
 | `data/raw/` | local UCI CSV; never modified by notebooks |
-| `data/processed/` | generated dictionaries and future prepared datasets |
-| `tables/` | generated exploratory summaries and future evaluation tables |
+| `data/processed/` | generated data dictionary, prepared dataset, and published analysis results |
+| `tables/` | generated exploratory, modeling, and review summaries |
 | `images/` | generated PNG figures |
-| `models/` | future serialized preprocessing and final model |
-| `metadata/` | future metrics, hashes, parameters, and manifest |
+| `models/` | serialized `final_model.joblib` (`ModelBundle`) and experimental `supervised_load_type.joblib` |
+| `metadata/` | preprocessing metadata, final metrics, hashes, parameters, and manifest |
 
 The current raw source is `data/raw/Steel_industry_data.csv`. Generated contents and
 local raw data are intentionally ignored by Git; only directory placeholders are kept.
-Run the notebooks or the future pipeline to reproduce them.
+Run notebooks 01–03 to reproduce them. Notebook 03 is the publication step: it writes
+the final model, metrics, results, and integrity manifest. Retrospective findings and
+pending operational decisions are documented in `docs/`.
 
 Do not train models from Streamlit. The application must consume approved artifacts
 read-only and remain usable when optional artifacts are absent.
