@@ -108,7 +108,7 @@ def main() -> int:
     ensure_artifact_dirs()
     print(f"Artefatos em: {ARTIFACTS}")
     if not (ARTIFACTS / MANIFEST).exists():
-        print("Manifesto ausente: execute os notebooks 01 a 05 para publicar os artefatos.")
+        print("Manifesto ausente: execute os notebooks 01 a 03 para publicar os artefatos.")
         return 0
     status = verify_manifest(ARTIFACTS)
     for relative, state in status.items():
@@ -118,7 +118,7 @@ def main() -> int:
     print(", ".join(f"{state}: {count}" for state, count in sorted(counts.items())))
     problems = counts["alterado"] + counts["ausente"]
     if problems:
-        print("Artefatos divergem do manifesto: reexecute os notebooks 03 a 05.")
+        print("Artefatos divergem do manifesto: reexecute o notebook 03.")
         return 1
     print("Todos os artefatos registrados conferem com o manifesto.")
     return 0

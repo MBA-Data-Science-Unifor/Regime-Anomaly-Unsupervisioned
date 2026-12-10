@@ -1,8 +1,7 @@
 # Revisão da Equipe
 
-Três itens pendentes dependem de pessoas, não de código. Esta página e
-`artifacts/notebooks/04_Review.ipynb` preparam cada um deles para que possa ser decidido
-em uma única reunião. O notebook apenas lê os artefatos publicados; nada é reajustado.
+A análise e o protótipo estão concluídos. Três itens pendentes dependem de pessoas, não de código.
+Esta página registra as evidências e perguntas para a validação operacional.
 
 Convenção de horário: cada leitura cobre 15 minutos. Os horários abaixo são mostrados
 como intervalos (`12:00–12:15`), o período que a leitura mede.

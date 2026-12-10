@@ -4,6 +4,22 @@ A modelagem está implementada em `artifacts/notebooks/03_Modeling.ipynb`; o có
 precisa coincidir entre o notebook e a inferência fica em
 `src/regime_anomaly/modeling.py`.
 
+## Como diferenciar os resultados
+
+| Método | Pergunta respondida | Resultado e limite |
+| --- | --- | --- |
+| K-Means | Quais leituras têm perfis elétricos semelhantes? | Selecionado para três regimes; silhueta 0,823 na validação e 0,768 no teste. A geometria não valida os nomes operacionais. |
+| GMM | Uma mistura de distribuições com pertencimento probabilístico descreve os grupos? | Versões diagonal e completa tiveram silhueta 0,758 na validação com variáveis elétricas, abaixo do K-Means. |
+| Isolation Forest | Quais leituras são mais atípicas? | O limiar foi calibrado no percentil 99 da validação; sem rótulos de falha, não se mede precisão de falhas. |
+| KNN supervisionado | Que categoria original de `Load_Type` corresponde à leitura? | Com calendário e 15 vizinhos, F1 macro 0,919 na validação e 0,593 no teste. Não identifica falhas. |
+| Extra Trees supervisionado | Uma alternativa de árvores classifica melhor `Load_Type`? | Na revisão, F1 macro 0,954 na validação e cerca de 0,593 no teste; a vantagem não se manteve no teste. |
+
+PCA e t-SNE foram usados para visualização exploratória, não como modelos publicados
+de regimes ou anomalias. Os resultados completos e a definição das métricas estão em
+[Avaliação](evaluation.md). Os valores da EDA usam outro espaço de variáveis e outra
+amostragem: a silhueta exploratória de 0,449 não é diretamente comparável à silhueta
+de 0,823 da modelagem posterior.
+
 ## Protocolo (fixado antes dos resultados)
 
 - **Dados:** treino de janeiro a agosto, validação de setembro a outubro, teste de
@@ -76,7 +92,7 @@ alertas devem ser congelados fora dos dados usados para relato.
 O notebook 03 apresenta uma classificação supervisionada separada de `Load_Type`, com
 KNN e divisão temporal. Ela usa leituras do mesmo intervalo para classificar a carga,
 não transforma `Load_Type` em rótulo de falha e não valida o detector de anomalias.
-O notebook 04 compara alternativas sem substituir modelos publicados. Os resultados e
+Comparações retrospectivas de alternativas não substituíram os modelos publicados. Os resultados e
 a queda entre validação e teste estão em [Avaliação](evaluation.md).
 
 ## Candidatos adiados

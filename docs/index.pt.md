@@ -6,7 +6,7 @@ supervisionada: `Load_Type` fornece a cardinalidade de três regimes e apoia dec
 de desenho, mas não é entrada nem rótulo de treinamento dos modelos. Após a seleção,
 os rótulos do treino também são usados no mapeamento de clusters para avaliação externa.
 Uma classificação supervisionada experimental de `Load_Type` é uma tarefa separada e
-complementar, apresentada no notebook 03 e revista no notebook 04.
+complementar, apresentada no notebook 03 e discutida em [Avaliação](evaluation.md).
 
 ## Situação atual
 
@@ -16,13 +16,13 @@ complementar, apresentada no notebook 03 e revista no notebook 04.
 | EDA | implementada e documentada |
 | Dicionário de dados | gerado localmente |
 | Figuras e tabelas exploratórias | geradas localmente; excluídas do Git |
-| Notebook de preparação | implementado como 02; decisões aguardando aprovação da equipe |
+| Notebook de preparação | concluído como 02; aprovação formal das decisões pendente |
 | Comparação final de modelos | concluída: K-Means, três regimes, apenas variáveis elétricas |
 | Avaliação temporal | concluída em novembro–dezembro, com exposição prévia do período na EDA |
 | Detector de anomalias | Isolation Forest com filtro de transição (modelo v1.1) |
 | Streamlit | painel de monitoramento sobre os resultados publicados; executa o modelo em arquivos CSV enviados |
 
-O modelo está selecionado e avaliado, mas ainda não foi validado pelo negócio: os nomes
+A análise e o protótipo estão concluídos. A validação operacional permanece pendente: os nomes
 dos regimes, a taxa de alertas e os próprios alertas aguardam revisão da planta e da
 operação (consulte [Revisão da equipe](team-review.md) e [Situação](status.md)).
 

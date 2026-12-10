@@ -6,7 +6,6 @@ NOTEBOOKS = (
     "01_EDA",
     "02_Preprocessing",
     "03_Modeling",
-    "04_Review",
 )
 
 

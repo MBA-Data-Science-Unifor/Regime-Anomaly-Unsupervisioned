@@ -5,7 +5,7 @@ in a South Korean steel industry dataset. The analysis is unsupervised: Load_Typ
 provides the cardinality of three regimes and informs design decisions, but is not an
 input feature or training label for the models. Training labels also map clusters to
 classes for post-hoc external evaluation. An experimental supervised Load_Type
-classifier is a separate, complementary task in notebook 03 and reviewed in notebook 04.
+classifier is a separate, complementary task in notebook 03 and discussed in [Evaluation](evaluation.md).
 
 ## Current state
 

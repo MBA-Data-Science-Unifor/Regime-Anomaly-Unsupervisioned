@@ -3,8 +3,8 @@
 | Item | Situação |
 | --- | --- |
 | Conjunto bruto da indústria siderúrgica | disponível localmente |
-| Notebook de EDA | implementado; revisão em andamento |
-| Notebook de preparação | 02 (síntese exploratória e protocolo publicado); decisões aguardando aprovação |
+| Notebook de EDA | concluído |
+| Notebook de preparação | 02 (síntese exploratória e protocolo publicado); aprovação formal pendente |
 | Módulo de pré-processamento | `preprocessing.py` com testes |
 | Notebook de modelagem | implementado com protocolo fixado antes dos resultados |
 | Modelo selecionado | K-Means, três regimes, apenas variáveis elétricas |
@@ -13,15 +13,15 @@
 | Avaliação temporal | concluída em novembro–dezembro; a EDA prévia incluiu todo o ano |
 | Pacote serializado | `final_model.joblib` com `ModelBundle.predict` e testes |
 | Manifesto de integridade | `metadata/manifest.json` com SHA-256 por artefato e proveniência dos dados brutos; verificado por `uv run regime-analysis` |
-| Classificação supervisionada | KNN no notebook 03; alternativas no 04 e diferença entre validação e teste em investigação |
-| Reprodução | `uv run invoke notebooks` executa 01–04 em ordem |
+| Classificação supervisionada | KNN no notebook 03; comparação retrospectiva documentada e queda entre validação e teste ainda sem explicação confirmada |
+| Reprodução | `uv run invoke notebooks` executa 01–03 em ordem |
 | Streamlit | painel de monitoramento (visão geral, monitoramento, alertas, modelos, relatórios) que lê os resultados publicados, mais uma página que executa o modelo em um CSV enviado |
 | MkDocs | atualizado até a avaliação |
 
 ## Pendências
 
-Os itens 1–3 dependem de pessoas. Cada um está preparado em
-[Revisão da equipe](team-review.md) e em `artifacts/notebooks/04_Review.ipynb`.
+A análise e o protótipo estão concluídos. Os itens 1–3 dependem de pessoas e estão
+preparados em [Revisão da equipe](team-review.md).
 
 1. **Aprovação da equipe** das decisões D1–D9 (registro de decisões pronto);
 2. **Respostas da equipe da planta** a quatro perguntas sobre os nomes dos regimes e o

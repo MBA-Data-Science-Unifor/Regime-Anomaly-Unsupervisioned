@@ -32,7 +32,7 @@ COLUMN_ALIASES = {
     "WeekStatus": "day_type",
     "Day_of_week": "day_of_week",
     "Load_Type": "reference_load_type",
-    # snake_case names published by notebooks 03-05 (analysis_results.csv)
+    # snake_case names published by notebook 03 (analysis_results.csv)
     "usage_kwh": "energy_consumption_kwh",
     "lagging_current_reactive_power_kvarh": "lagging_reactive_energy_kvarh",
     "leading_current_reactive_power_kvarh": "leading_reactive_energy_kvarh",

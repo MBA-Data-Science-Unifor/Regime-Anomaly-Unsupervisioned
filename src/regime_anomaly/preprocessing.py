@@ -2,7 +2,7 @@
 
 Two APIs live here:
 
-* **Protocol pipeline** (notebooks 02b-05 and the published ``ModelBundle``):
+* **Protocol pipeline** (notebooks 02-03 and the published ``ModelBundle``):
   :func:`prepare_frame` repairs timestamps, validates, adds calendar features and assigns
   the chronological train/validation/test split; :func:`build_feature_preprocessor`
   returns an unfitted transformer for a named feature set. These functions accept the

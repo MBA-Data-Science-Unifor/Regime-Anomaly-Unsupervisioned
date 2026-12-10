@@ -1,6 +1,6 @@
 # Data Preparation
 
-Preparation is documented in `artifacts/notebooks/02_Preprocessing.ipynb`. It summarizes the exploratory feature comparison and records the protocol used by the published model (notebooks 03–04); both parts share `src/regime_anomaly/preprocessing.py`.
+Preparation is documented in `artifacts/notebooks/02_Preprocessing.ipynb`. It summarizes the exploratory feature comparison and records the protocol used by the published model (notebook 03); both parts share `src/regime_anomaly/preprocessing.py`.
 
 !!! warning "Proposed decisions"
     The choices below are evidence-based proposals pending team approval. The two

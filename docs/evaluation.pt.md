@@ -39,7 +39,7 @@ segundo esse diagnóstico. Fonte: `modelagem_diagnostico_interno_regimes.csv`.
 
 ## Evidências de anomalias
 
-O notebook 04 e a página **Cenários** do dashboard permitem executar testes de
+A página **Cenários** do dashboard permite executar testes de
 sensibilidade: uma leitura histórica de validação é comparada a alterações sintéticas
 de consumo, reativa e fator de potência, mantendo as leituras vizinhas. O resultado
 mostra escore, alerta bruto, fronteira e alerta após o filtro. Os cenários podem não
@@ -86,7 +86,7 @@ O experimento classifica medições já disponíveis, usa os rótulos no ajuste 
 valida o detector de anomalias. Os dados do teste já foram consultados em análises
 anteriores; um período posterior independente é necessário para avaliar generalização.
 
-No notebook 04, uma comparação adicional selecionou Extra Trees com calendário na
+Em uma comparação retrospectiva, Extra Trees com calendário obteve o melhor resultado na
 validação (F1 macro 0,954), frente a 0,919 do KNN. No teste histórico, ambos tiveram
 F1 macro aproximadamente 0,593; portanto, o aumento na validação não confirmou melhora
 nesse período. Para regimes, retirar o fator de potência adiantado resultou em silhueta
@@ -138,8 +138,10 @@ classificador supervisionado treinado para otimizar essas métricas. Fonte:
 | regra de maioria de calendário (hora × situação da semana, usa rótulos do treino) | 0,494 | 0,342 |
 
 A concordância é moderada e inferior à de uma regra puramente de calendário. Isso é
-esperado: `Load_Type` é uma tabela horária de tarifa, enquanto os regimes descrevem o
-estado elétrico da planta. O modelo separa ociosidade de produção, mas não separa carga
+compatível com a forte relação observada entre `Load_Type` e o calendário, enquanto os
+regimes descrevem perfis elétricos. A origem exata dos rótulos e eventual validação
+humana por leitura não são confirmadas por essa análise. O modelo separa perfis
+interpretados como ociosidade e produção, mas não separa carga
 média de carga máxima, que eletricamente são ambas produção (92% do regime ocioso
 indutivo é `Light_Load`).
 
@@ -158,7 +160,7 @@ o limiar, equalizar taxas entre classes nem transformar um alerta em falha confi
 A seção 10 do notebook 03 suprime os alertas nas fronteiras de regime, mantendo o limiar da v1.0. A
 regra de decisão exigia que os alertas de fronteira fossem pelo menos 3× a participação
 das leituras de fronteira na validação; o aumento observado foi de 9,5×. A regra foi
-escrita depois de o notebook 04 já ter mostrado que 88% dos alertas da validação (90% no
+escrita depois de a revisão retrospectiva já ter mostrado que 88% dos alertas da validação (90% no
 teste) caem em fronteiras, então ela documenta a decisão em vez de testá-la às cegas.
 
 | Divisão | Alertas v1.0 | Alertas v1.1 | Taxa v1.1 |
@@ -174,7 +176,7 @@ episódio noturno de julho, 7 de 29 alertas são suprimidos porque o próprio ev
 mudanças de regime; restam 22. Recalibrar o limiar nas leituras fora de fronteira, em
 vez disso, produziria 54 alertas na validação, em sua maioria marginais.
 
-Ressalvas: a análise de recorrência e as proporções de fronteira do notebook 04
+Ressalvas: a análise de recorrência e as proporções de fronteira da revisão retrospectiva
 consideraram o ano inteiro, teste incluído, antes desta mudança, então os números da
 v1.1 no teste não são uma avaliação independente do filtro; e, em operação contínua, um alerta é
 atrasado em 15 minutos, porque uma fronteira precisa da leitura seguinte.

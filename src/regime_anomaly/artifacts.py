@@ -21,7 +21,7 @@ MANIFEST_PATTERNS = (
 )
 REPRODUCTION_STEPS = [
     "uv sync --locked --group analysis --group docs",
-    "uv run invoke notebooks  # executa 01, 02, 02b, 03, 04 e 05 em ordem",
+    "uv run invoke notebooks  # executa 01, 02 e 03 em ordem",
     "uv run regime-analysis  # confere os artefatos contra este manifesto",
 ]
 RAW_SOURCE = {

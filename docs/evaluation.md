@@ -85,7 +85,7 @@ equalize class rates, or turn an alert into a confirmed failure.
 
 Section 10 of notebook 03 suppresses alerts on regime boundaries, keeping the v1.0 threshold. The
 decision rule required boundary alerts to be at least 3× the boundary reading share on
-validation; the observed lift was 9.5×. The rule was written after notebook 04 had
+validation; the observed lift was 9.5×. The rule was written after retrospective review had
 already shown that 88% of validation alerts (90% on test) fall on boundaries, so it
 documents the decision rather than testing it blind.
 
@@ -102,7 +102,7 @@ regime, 24 kWh) and Sunday 21 October 16:30. In the July night episode,
 Recalibrating the threshold on non-boundary readings instead would produce 54 validation
 alerts, mostly marginal.
 
-Caveats: the recurrence analysis and the boundary shares in notebook 04 looked at the
+Caveats: the recurrence analysis and the boundary shares in the retrospective review looked at the
 whole year, test included, before this change was made, so the v1.1 test figures are
 not an independent evaluation of the filter; and in continuous operation an alert is delayed by
 15 minutes, because a boundary needs the next reading. `is_anomaly_raw` and

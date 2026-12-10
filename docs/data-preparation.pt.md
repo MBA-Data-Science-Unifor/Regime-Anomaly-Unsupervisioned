@@ -1,6 +1,6 @@
 # Preparação dos Dados
 
-A preparação está documentada em `artifacts/notebooks/02_Preprocessing.ipynb`. Ele resume a comparação exploratória de variáveis e registra o protocolo usado pelo modelo publicado (notebooks 03–04); as duas partes compartilham `src/regime_anomaly/preprocessing.py`.
+A preparação está documentada em `artifacts/notebooks/02_Preprocessing.ipynb`. Ele resume a comparação exploratória de variáveis e registra o protocolo usado pelo modelo publicado (notebook 03); as duas partes compartilham `src/regime_anomaly/preprocessing.py`.
 
 !!! warning "Decisões propostas"
     As escolhas abaixo são propostas baseadas em evidências que aguardam aprovação da
@@ -39,11 +39,13 @@ A preparação está documentada em `artifacts/notebooks/02_Preprocessing.ipynb`
 
 ## Principais evidências
 
-- **`Load_Type` se comporta como uma tabela horária de tarifa.** De 00:00 a 08:59 ele é
+- **`Load_Type` apresenta forte relação com o calendário, compatível com faixas tarifárias.** De 00:00 a 08:59 ele é
   sempre `Light_Load`, e uma regra de maioria sobre hora do dia, situação da semana e mês
   reproduz cerca de 92% dos rótulos de treino (um ajuste dentro da amostra, sobre cerca de 1.500 faixas de calendário). Entradas de calendário permitiriam que os
-  grupos reconstruíssem a tabela tarifária; por isso, o conjunto principal de regimes as
+  grupos reconstruíssem essa associação; por isso, o conjunto principal de regimes as
   exclui e usa o calendário apenas para descrever os grupos.
+  Isso não comprova como os rótulos foram atribuídos ou se cada leitura foi validada por
+  uma pessoa.
 - **O CO2 é excluído** de todos os conjuntos de variáveis: Pearson ≈ 0,99 com o consumo,
   apenas oito valores distintos e 58% de zeros. Ele continua disponível para a
   caracterização dos perfis.

@@ -27,9 +27,9 @@ and Streamlit.
 
 The current raw source is `data/raw/Steel_industry_data.csv`. Generated contents and
 local raw data are intentionally ignored by Git; only directory placeholders are kept.
-Run notebooks 01–04 to reproduce them. Notebook 03 is the publication step: it writes
-the final model, metrics, results, and integrity manifest; notebook 04 only reviews
-those approved artifacts.
+Run notebooks 01–03 to reproduce them. Notebook 03 is the publication step: it writes
+the final model, metrics, results, and integrity manifest. Retrospective findings and
+pending operational decisions are documented in `docs/`.
 
 Do not train models from Streamlit. The application must consume approved artifacts
 read-only and remain usable when optional artifacts are absent.

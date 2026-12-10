@@ -1,8 +1,7 @@
 # Team Review
 
-Three pending items depend on people, not code. This page and
-`artifacts/notebooks/04_Review.ipynb` prepare each one so it can be decided in a single
-meeting. The notebook only reads published artifacts; nothing is refitted.
+The analysis and prototype are complete. Three pending items depend on people, not code.
+This page records the evidence and questions for operational validation.
 
 Time convention: each reading covers 15 minutes. Times below are shown as intervals
 (`12:00–12:15`), the period the reading measures.

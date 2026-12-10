@@ -3,8 +3,8 @@
 | Item | State |
 | --- | --- |
 | Steel Industry raw dataset | available locally |
-| EDA notebook | implemented; review in progress |
-| Preparation notebook | 02 (exploratory summary and published protocol); decisions pending approval |
+| EDA notebook | complete |
+| Preparation notebook | 02 (exploratory summary and published protocol); protocol applied; formal approval pending |
 | Preprocessing module | `preprocessing.py` with tests |
 | Modeling notebook | implemented with a protocol fixed before results |
 | Selected model | K-Means, three regimes, electrical features only |
@@ -13,15 +13,15 @@
 | Temporal evaluation | complete on November–December; earlier EDA covered the full year |
 | Serialized bundle | `final_model.joblib` with `ModelBundle.predict` and tests |
 | Integrity manifest | `metadata/manifest.json` with SHA-256 per artifact and raw-data provenance; checked by `uv run regime-analysis` |
-| Supervised classification | KNN in notebook 03, alternatives in 04; validation-to-test decline requires investigation |
-| Reproduction | `uv run invoke notebooks` runs 01–04 in order |
+| Supervised classification | KNN in notebook 03, retrospective comparison documented; validation-to-test decline needs new data |
+| Reproduction | `uv run invoke notebooks` runs 01–03 in order |
 | Streamlit | monitoring dashboard (overview, monitoring, alerts, models, reports) reading published results, plus a page that runs the model on an uploaded CSV |
 | MkDocs | updated through evaluation |
 
 ## Pending
 
-Items 1–3 depend on people. Each is prepared in [Team Review](team-review.md) and
-`artifacts/notebooks/04_Review.ipynb`.
+The analysis and prototype are complete. Items 1–3 depend on people and are prepared
+in [Team Review](team-review.md).
 
 1. **Team approval** of decisions D1–D9 (decision register ready);
 2. **Plant staff** answers to four questions on regime names and the capacitor schedule

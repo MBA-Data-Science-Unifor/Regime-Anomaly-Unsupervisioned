@@ -38,7 +38,7 @@ de todos os estados possíveis da operação.
   (ARI 0,34) porque `Load_Type` segue uma tabela tarifária por horário, não o estado
   elétrico;
 - modelo, métricas, resultados e manifesto de integridade publicados em `artifacts/`;
-- decisões, nomes dos regimes e triagem dos alertas aguardam revisão da equipe; o material está em `04_Review.ipynb` e na página Team Review da documentação.
+- **análise e protótipo concluídos**; a aprovação das decisões, os nomes dos regimes e a triagem dos alertas seguem pendentes de validação operacional, organizada na página [Revisão da equipe](docs/team-review.pt.md).
 - experimento supervisionado separado de KNN para `Load_Type`: F1 macro de 0,919 na
   validação e 0,593 no teste histórico, com calendário; os resultados exigem investigação
   da diferença entre períodos;
@@ -65,7 +65,6 @@ não são falhas confirmadas.
 1. `01_EDA.ipynb`: qualidade, distribuições, relações, PCA, t-SNE e baselines não supervisionados;
 2. `02_Preprocessing.ipynb`: síntese da comparação exploratória e protocolo publicado — correção de timestamps, partição treino / validação / teste, conjuntos de features e transformações;
 3. `03_Modeling.ipynb`: seleciona os regimes, calibra o detector de anomalias, publica a versão v1.1 e avalia um KNN supervisionado para `Load_Type`;
-4. `04_Review.ipynb`: revisão da equipe e experimentos de sensibilidade para os modelos supervisionado e não supervisionados, sem republicação automática.
 
 O notebook 03 compara também a concordância dos agrupamentos com `Load_Type` após o
 ajuste, sem utilizar o rótulo para treinar os modelos não supervisionados.
@@ -92,7 +91,7 @@ Ao executar o EDA, são produzidos localmente:
 - tabelas exploratórias em `artifacts/tables/`;
 - gráficos PNG em `artifacts/images/`.
 
-O dashboard de monitoramento consome o que o notebook 03 publica e o notebook 04 revisa:
+O dashboard de monitoramento consome os artefatos publicados pelo notebook 03:
 
 - `artifacts/data/processed/analysis_results.csv`, com a série temporal enriquecida
   (medições, `regime_name`, `anomaly_score`, `is_anomaly_raw`, `regime_boundary` e
@@ -116,7 +115,7 @@ mantenha esse mesmo nome e caminho. O projeto nunca baixa o arquivo automaticame
 
 ```bash
 uv sync --locked --group analysis --group docs --group test
-uv run invoke notebooks          # executa 01 a 04 em ordem e regenera os artefatos
+uv run invoke notebooks          # executa 01 a 03 em ordem e regenera os artefatos
 uv run regime-analysis           # confere os artefatos contra o manifesto (SHA-256)
 uv run streamlit run src/app.py
 uv run invoke docs --build --strict
