@@ -66,10 +66,23 @@ operational investigation and are not fault diagnoses or maintenance predictions
 
 ## Execution
 
+To present the dashboard after cloning, with Python 3.12+ and `uv`:
+
+    uv sync --locked --no-dev
+    uv run --no-dev streamlit run src/app.py
+
+The raw CSV, results, manifest, and required models are already tracked in Git.
+To read the documentation locally, run in another terminal:
+
+    uv sync --locked --no-dev --group docs
+    uv run --no-dev --group docs invoke docs
+
+Open the address shown by MkDocs (by default, `http://127.0.0.1:8000/`).
+To reproduce the analysis or work on documentation and tests, optionally run:
+
     uv sync --locked --group analysis --group docs --group test
     uv run invoke notebooks                 # 01 to 03 in order; --start 03_Modeling to resume
     uv run regime-analysis                  # compare artifacts with the manifest
-    uv run streamlit run src/app.py
     uv run invoke docs --build --strict
     uv run pytest
 

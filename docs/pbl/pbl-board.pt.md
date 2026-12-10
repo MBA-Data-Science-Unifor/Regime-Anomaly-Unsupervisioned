@@ -10,7 +10,7 @@ critérios e ações esperadas. Este quadro acompanha as evidências e as pendê
 - não há valores ausentes nem linhas exatamente duplicadas no arquivo local;
 - `Load_Type` contém três categorias;
 - os artefatos e baselines da EDA podem ser reproduzidos localmente;
-- o CSV bruto é versionado; os artefatos gerados são excluídos do Git;
+- o CSV bruto e o snapshot usado pelo dashboard são versionados; saídas intermediárias são excluídas do Git;
 - há uma comparação supervisionada complementar de `Load_Type` no notebook 03.
 
 ## O que estamos investigando

@@ -68,12 +68,15 @@ significado, e fora isso fica reservado para a avaliação externa. Os transform
 ajustados não são serializados durante a preparação; o notebook 03 os reajusta no treino
 e os armazena junto com o modelo final.
 
-## Saídas (regeneradas localmente, não versionadas)
+## Saídas da preparação
 
 - `artifacts/data/processed/prepared_dataset.csv`
 - `artifacts/metadata/preprocessing.json` (SHA-256 do arquivo bruto, fronteiras,
   conjuntos de variáveis, relatório de qualidade, versões das bibliotecas)
 - `artifacts/tables/preprocessamento_*.csv` e as figuras `21`–`24` em `artifacts/images/`
+
+Os dois primeiros arquivos fazem parte do snapshot versionado para o dashboard.
+As tabelas e figuras são regeneradas localmente e ignoradas pelo Git.
 
 ## Decisões ainda em aberto
 

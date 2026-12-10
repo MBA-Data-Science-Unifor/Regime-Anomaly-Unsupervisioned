@@ -10,7 +10,7 @@ success criteria and expected actions. This board tracks evidence and open work.
 - there are no missing or exact duplicate rows in the local file;
 - Load_Type contains three categories;
 - EDA artifacts and baselines can be reproduced locally;
-- the raw CSV is tracked; generated artifacts are excluded from Git;
+- the raw CSV and dashboard snapshot are tracked; intermediate outputs are excluded from Git;
 - notebook 03 contains a separate supervised `Load_Type` comparison.
 
 ## What we are investigating
