@@ -27,7 +27,8 @@
 
 ## Delivery
 
-- keep generated or heavy artifacts outside Git;
+- keep the published data, models and metadata in the tracked snapshot while
+  regenerating exploratory tables and figures locally;
 - reproduce artifacts from the notebooks (`uv run invoke notebooks`) and check them with
   `uv run regime-analysis`;
 - build MkDocs in strict mode;

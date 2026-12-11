@@ -20,7 +20,8 @@ usadas para ajustar o pré-processamento, agrupamento, projeções ou detecção
 5. **Modelagem:** comparar métodos candidatos sob um protocolo congelado.
 6. **Avaliação:** avaliar geometria, estabilidade, robustez temporal e, somente depois,
    a concordância opcional com categorias externas.
-7. **Publicação:** gravar os artefatos aprovados e expô-los como somente leitura.
+7. **Publicação:** gravar os artefatos analíticos e expô-los como somente leitura no
+   painel; a aprovação operacional continua pendente.
 
 ## Técnicas usadas na EDA
 
@@ -41,11 +42,13 @@ problema com três regimes.
 Métodos baseados em densidade, hierárquicos, espectrais, de medóides, de representação
 neural e métodos alternativos de anomalia estão documentados no notebook de EDA com seu
 uso pretendido, limitações e condições de reconsideração. Estimadores supervisionados e
-métricas baseadas em rótulos são deliberadamente excluídos desta fase.
+métricas baseadas em rótulos ficam fora do ajuste não supervisionado da EDA. O notebook
+03 apresenta depois a concordância externa e um experimento supervisionado separado de
+`Load_Type`.
 
 ## Reprodutibilidade e publicação
 
-Sementes, transformações, parâmetros e premissas devem ser registrados. Os notebooks
-são o registro da investigação; a lógica reutilizável aprovada é movida para
-`src/regime_anomaly`. Dados brutos, figuras, tabelas, modelos e arquivos derivados
-grandes são regenerados localmente e excluídos do Git.
+Sementes, transformações, parâmetros e premissas são registrados nos notebooks. A
+lógica reutilizável compartilhada com a inferência está em `src/regime_anomaly`. O CSV
+bruto, os dados publicados, os modelos e os metadados são versionados; figuras e tabelas
+exploratórias são regeneradas localmente.

@@ -36,9 +36,9 @@ success criteria and expected actions. This board tracks evidence and open work.
 
 ## Reflection
 
-Three regimes are stable (bootstrap ARI 0.999) and electrically interpretable, but they
-describe the plant's electrical state rather than the Load_Type tariff schedule. Regime
-names, causal explanations and the alert rate still need plant and operations input.
+The three regimes show stability by the reported bootstrap ARI (0.999) and distinct
+electrical profiles. The origin of the `Load_Type` labels is unconfirmed; regime names,
+physical explanations and the alert rate still need plant and operations input.
 
 ## Pending decisions and evidence
 

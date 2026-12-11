@@ -10,7 +10,7 @@ A EDA implementada está registrada em `artifacts/notebooks/01_EDA.ipynb`.
 4. projeções PCA e t-SNE;
 5. diagnósticos de assimetria, IQR, Spearman e dia-hora;
 6. baselines de K-Means e GMM com três regimes;
-7. sinais exploratórios do Isolation Forest e seu rastreamento pós-hoc por `Load_Type`;
+7. sinais exploratórios do Isolation Forest;
 8. justificativas para técnicas selecionadas e adiadas.
 
 ## Regras de interpretação
@@ -34,23 +34,23 @@ Na etapa posterior, uma regra de maioria baseada no calendário reproduziu cerca
 dos rótulos de treino na própria amostra usada para construir a regra, evidência de
 associação com o calendário, não uma avaliação independente ou prova de origem tarifária.
 
-- `Load_Type` fornece apenas o número três e sua frequência descritiva;
+- no notebook 01, `Load_Type` fornece a hipótese de três grupos e frequências
+  descritivas; o notebook 02 também examina sua relação com o calendário no treino;
 - projeções não definem grupos;
 - cotovelo, silhueta, AIC e BIC são diagnósticos, não seletores automáticos;
 - extremos segundo o IQR não são equivalentes a anomalias;
 - sinais do Isolation Forest não são incidentes confirmados;
-- `Load_Type` pode ser cruzado apenas depois do ajuste para descrever a concentração dos
-  sinais; ele não ajusta nem valida o detector.
+- `Load_Type` não é usado para ajustar ou validar o detector de anomalias.
 
 ## Saídas geradas
 
-O notebook grava um dicionário de dados, resumos CSV e 21 figuras PNG em `artifacts`.
+O notebook grava um dicionário de dados, resumos CSV e 19 figuras PNG em `artifacts`.
 Essas saídas são deliberadamente ignoradas pelo Git e devem ser regeneradas localmente.
 As impressões quantitativas estáveis estão resumidas em
 [Descobertas iniciais](initial-findings.md).
 
-A documentação publica versões compactas e reproduzíveis das figuras de correlação,
-consumo mês–hora, diagnóstico do K-Means e rastreamento pós-hoc de sinais. Elas podem ser
+A documentação publica versões compactas das figuras de correlação,
+consumo mês–hora e diagnóstico do K-Means. Elas podem ser
 regeneradas com:
 
     python scripts/generate_docs_figures.py

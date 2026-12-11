@@ -35,10 +35,11 @@ See [Evaluation](evaluation.md) and [Team Review](team-review.md) for current de
 - Of 59 raw validation alerts, 52 fell on regime boundaries, a concentration around
   9.5 times the boundary share of readings. The v1.1 filter reduced validation alerts
   from 59 to 7 and test alerts from 49 to 5. Raw alerts and scores remain available.
-- The filter was motivated after reviewing evidence that included the test period, so
-  its test figures are not a blind independent evaluation. Full-year recurrence is
-  retrospective; online recurrence must use only observations available at the time.
-  Operations must still decide whether suppressing boundary alerts is appropriate.
+- Notebook 03 evaluates the test period before introducing the transition filter, so
+  its filter figures on that same period are retrospective rather than a blind
+  independent evaluation. The recurrence calculation in the notebook covers validation
+  alerts only. Operations must still decide whether suppressing boundary alerts is
+  appropriate.
 
 ## Quality review and external agreement
 

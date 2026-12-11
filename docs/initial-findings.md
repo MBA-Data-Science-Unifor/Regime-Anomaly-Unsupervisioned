@@ -52,9 +52,9 @@ PCA and t-SNE show structured regions, but projections do not prove the existenc
 business meaning of clusters.
 
 For K-Means diagnostics on a reproducible sample, K=3 has the highest tested silhouette,
-approximately 0.449. The full three-cluster baseline currently contains 13,074, 14,378,
-and 7,588 observations. This supports continued investigation but is not external
-validation.
+approximately 0.449. This supports continued investigation but is not external
+validation. The notebook exports cluster sizes to a local CSV but does not display them
+in its stored output.
 
 ![Elbow and silhouette diagnostics for K-Means](assets/images/kmeans-diagnostics.png)
 
@@ -63,25 +63,15 @@ hypothesis and the highest silhouette among K=2…8 in this execution; this supp
 plausible segmentation, not equivalence with the external `Load_Type` categories.*
 
 For the GMM diagnostic, BIC continues improving through eight tested components while
-the problem-constrained model remains fixed at three. This suggests statistical
-substructure inside the three operational regimes rather than evidence that the business
-problem has eight regimes.
+the problem-constrained model remains fixed at three. This does not establish eight
+operational regimes or explain why the fit improves.
 
 Isolation Forest flags 701 observations under an assumed contamination rate of 2%.
 Those records are investigation candidates, not confirmed faults.
 
-The post-hoc cross-tabulation with `Load_Type` shows an uneven concentration of signals:
-0.88% in `Light_Load`, 3.52% in `Medium_Load`, and 2.76% in `Maximum_Load`. Since
-`Load_Type` describes load rather than failure, this difference is neither accuracy nor
-detector error. It indicates that a global score can conflate distinct operating contexts
-and motivates a future comparison with contextual detection by unsupervised profile, hour,
-and day type.
-
-The corresponding post-hoc figure is intentionally kept as a local generated artifact;
-the published conclusions are recorded in [Evaluation](evaluation.md).
-
-The post-hoc distribution stays outside training and describes alert concentration, not
-confirmed failure incidence.
+Notebook 01 does not report alert rates by `Load_Type`. Its global Isolation Forest
+baseline is separate from the contextual model calibrated in notebook 03; neither has
+fault labels that would establish detection accuracy.
 
 ## Next checks
 

@@ -18,14 +18,14 @@
 
 | Path | Contents | Git policy |
 | --- | --- | --- |
-| artifacts/data/raw | local UCI source | ignored |
-| artifacts/data/processed | dictionaries and prepared data | ignored |
-| artifacts/tables | generated analytical tables | ignored |
-| artifacts/images | generated figures | ignored |
-| artifacts/models | serialized `ModelBundle` (`final_model.joblib`) | ignored |
-| artifacts/metadata | metrics, preprocessing record and manifest | ignored |
+| artifacts/data/raw | local UCI source | raw CSV tracked |
+| artifacts/data/processed | dictionaries and prepared data | `prepared_dataset.csv` and `analysis_results.csv` tracked; other outputs local |
+| artifacts/tables | generated analytical tables | local outputs ignored |
+| artifacts/images | generated figures | local outputs ignored |
+| artifacts/models | serialized `ModelBundle` and supervised model | both published `.joblib` files tracked |
+| artifacts/metadata | metrics, preprocessing record and manifest | `final_metrics.json`, `preprocessing.json` and `manifest.json` tracked |
 | artifacts/notebooks | reproducible investigation | versioned with outputs, so results read without re-running |
 
-Approved reusable logic should move from notebooks to src/regime_anomaly. Documentation
-records stable methodology and preliminary evidence, while heavy outputs are regenerated
-locally.
+Reusable logic shared by the notebooks and inference lives in `src/regime_anomaly`.
+The tracked snapshot supports the dashboard; exploratory tables and figures can be
+regenerated from the notebooks.

@@ -33,8 +33,8 @@ names, the alert rate and the alerts themselves await plant and operations revie
 4. project the feature space with PCA and t-SNE;
 5. inspect three-regime K-Means and GMM baselines;
 6. inspect Isolation Forest anomaly signals and their operating context;
-7. compare a global baseline with contextual detection;
-8. move approved decisions to preparation, modeling, and evaluation.
+7. calibrate contextual anomaly detection and examine the transition filter;
+8. document the resulting model and its remaining operational validation.
 
 See [Initial Findings](initial-findings.md) for the exploratory evidence,
 [Modeling](modeling.md) and [Evaluation](evaluation.md) for the final results.

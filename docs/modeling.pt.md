@@ -12,7 +12,6 @@ precisa coincidir entre o notebook e a inferência fica em
 | GMM | Uma mistura de distribuições com pertencimento probabilístico descreve os grupos? | Versões diagonal e completa tiveram silhueta 0,758 na validação com variáveis elétricas, abaixo do K-Means. |
 | Isolation Forest | Quais leituras são mais atípicas? | O limiar foi calibrado no percentil 99 da validação; sem rótulos de falha, não se mede precisão de falhas. |
 | KNN supervisionado | Que categoria original de `Load_Type` corresponde à leitura? | Com calendário e 15 vizinhos, F1 macro 0,919 na validação e 0,593 no teste. Não identifica falhas. |
-| Extra Trees supervisionado | Uma alternativa de árvores classifica melhor `Load_Type`? | Na revisão, F1 macro 0,954 na validação e cerca de 0,593 no teste; a vantagem não se manteve no teste. |
 
 PCA e t-SNE foram usados para visualização exploratória, não como modelos publicados
 de regimes ou anomalias. Os resultados completos e a definição das métricas estão em
@@ -20,10 +19,12 @@ de regimes ou anomalias. Os resultados completos e a definição das métricas e
 amostragem: a silhueta exploratória de 0,449 não é diretamente comparável à silhueta
 de 0,823 da modelagem posterior.
 
-## Protocolo (fixado antes dos resultados)
+## Protocolo de modelagem
 
 - **Dados:** treino de janeiro a agosto, validação de setembro a outubro, teste de
-  novembro a dezembro. Todo ajuste usa apenas o treino.
+  novembro a dezembro. Os pré-processadores e modelos publicados são ajustados no
+  treino. Um diagnóstico de estabilidade também reajusta candidatos na validação para
+  medir concordância temporal.
 - **Candidatos de regime (três grupos):** K-Means (`n_init=20`), GMM com covariância
   diagonal e GMM com covariância completa (`n_init=5`), cada um no conjunto de variáveis
   `regime` (principal) e em `regime_with_calendar` (sensibilidade).
@@ -52,24 +53,26 @@ de 0,823 da modelagem posterior.
 | regime_with_calendar | gmm_diag | 0,347 | 0,664 | 0,875 |
 | regime_with_calendar | gmm_full | 0,288 | 0,496 | 0,416 |
 
-Adicionar entradas de calendário torna os GMMs instáveis (ARI bootstrap de 0,66 e 0,50).
-A silhueta também cai pela metade, mas os dois conjuntos têm 5 e 10 dimensões, então
-essas silhuetas não são estritamente comparáveis; a decisão se apoia na estabilidade.
-Selecionar pela silhueta também tende a favorecer o K-Means em relação ao GMM.
+Com entradas de calendário, os GMMs apresentam menor concordância no bootstrap (ARI
+de 0,664 e 0,496). As silhuetas também são menores, mas os conjuntos têm 5 e 10
+dimensões, então seus valores não são diretamente comparáveis. A regra de seleção
+compara candidatos dentro do conjunto principal `regime`; o K-Means teve a maior
+silhueta na validação entre os elegíveis. A silhueta pode favorecer grupos compactos
+como os produzidos pelo K-Means.
 
 ## Regimes selecionados
 
 Os regimes são nomeados pela assinatura elétrica (`order_by_profile`), não pela ordem de
 consumo, porque os dois regimes ociosos têm quase o mesmo consumo.
 
-| Regime | Consumo mediano | Assinatura | Quando |
-| --- | --- | --- | --- |
-| ocioso indutivo | ~3,2 kWh | energia reativa atrasada, FP atrasado ~60% | noite |
-| ocioso capacitivo | ~3,9 kWh | energia reativa **adiantada**, FP adiantado ~22% | pausas dentro do horário de trabalho |
-| produção | ~61 kWh | FP atrasado ~92% | horário de trabalho |
+| Regime | Consumo mediano | Assinatura elétrica |
+| --- | --- | --- |
+| ocioso indutivo | ~3,2 kWh | energia reativa atrasada, FP atrasado ~60% |
+| ocioso capacitivo | ~3,9 kWh | energia reativa **adiantada**, FP adiantado ~22% |
+| produção | ~61 kWh | FP atrasado ~92% |
 
-O regime capacitivo sugere que a compensação de potência reativa permanece ligada quando
-a carga cai durante o dia.
+O perfil capacitivo é compatível com compensação de potência reativa em períodos de
+menor carga. As medições sozinhas não confirmam qual equipamento estava em operação.
 
 ## Pacote serializado
 
@@ -88,20 +91,18 @@ filtro está ligado).
 
 O Isolation Forest publicado usa o conjunto contextual de variáveis `anomaly` e um limiar
 calibrado para o top 1% dos escores da validação (0,6247), em vez de um parâmetro fixo de
-`contamination`. O rastreamento pós-hoc por `Load_Type` revelou concentração desigual de
-sinais, o que não é métrica de erro porque carga não é rótulo de falha. Uma comparação
-futura pode testar escores contextuais alternativos, mas limiares e persistência dos
-alertas devem ser congelados fora dos dados usados para relato.
+`contamination`. O notebook 01 não apresenta taxas de alertas por `Load_Type` para o
+detector exploratório. Uma comparação futura pode testar escores contextuais
+alternativos; seu protocolo deve ser fixado antes da consulta aos resultados de avaliação.
 
 O notebook 03 apresenta uma classificação supervisionada separada de `Load_Type`, com
 KNN e divisão temporal. Ela usa leituras do mesmo intervalo para classificar a carga,
 não transforma `Load_Type` em rótulo de falha e não valida o detector de anomalias.
-Comparações retrospectivas de alternativas não substituíram os modelos publicados. Os resultados e
-a queda entre validação e teste estão em [Avaliação](evaluation.md).
+Os resultados e a queda entre validação e teste estão em [Avaliação](evaluation.md).
 
 ## Candidatos adiados
 
 DBSCAN/HDBSCAN, agrupamento hierárquico, K-Medoids, agrupamento espectral, SOM, UMAP,
 autoencoders, LOF, One-Class SVM e covariância robusta permanecem como alternativas
-documentadas. O baseline selecionado atendeu a todos os critérios do protocolo, então
-nenhum deles foi necessário para responder a uma falha específica.
+documentadas. Elas não foram ajustadas nem avaliadas no notebook 03; o K-Means
+selecionado atendeu aos critérios de seleção entre os candidatos avaliados.

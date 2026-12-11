@@ -36,10 +36,10 @@ critérios e ações esperadas. Este quadro acompanha as evidências e as pendê
 
 ## Reflexão
 
-Os três regimes são estáveis (ARI de bootstrap 0,999) e eletricamente interpretáveis,
-mas descrevem o estado elétrico da planta, e não a tabela horária de tarifa de
-`Load_Type`. Os nomes dos regimes, as explicações causais e a taxa de alertas ainda
-precisam da contribuição da planta e da operação.
+Os três regimes apresentam estabilidade pelo ARI de bootstrap relatado (0,999) e perfis
+elétricos distintos. A origem dos rótulos de `Load_Type` não foi confirmada; os nomes
+dos regimes, as explicações físicas e a taxa de alertas ainda precisam da contribuição
+da planta e da operação.
 
 ## Decisões e evidências pendentes
 

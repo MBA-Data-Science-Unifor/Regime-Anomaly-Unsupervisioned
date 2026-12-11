@@ -3,10 +3,25 @@
 Modeling is implemented in `artifacts/notebooks/03_Modeling.ipynb`; the code that must
 match between the notebook and inference lives in `src/regime_anomaly/modeling.py`.
 
-## Protocol (fixed before results)
+## What each method establishes
+
+| Method | Question | Result and limit |
+| --- | --- | --- |
+| K-Means | Which readings have similar electrical profiles? | Selected for three regimes; silhouette 0.823 on validation and 0.768 on test. Geometry does not validate the operational names. |
+| GMM | Does a probabilistic mixture describe the groups? | Diagonal and full covariance each had validation silhouette 0.758 with electrical features, below K-Means. |
+| Isolation Forest | Which readings are most unusual? | Its threshold was set at the 99th percentile of validation scores. Without fault labels, fault precision cannot be measured. |
+| Supervised KNN | Which original `Load_Type` category matches a reading? | With calendar features and 15 neighbors, macro F1 was 0.919 on validation and 0.593 on test. This does not identify faults. |
+
+PCA and t-SNE were used for exploratory visualization, not as published regime or
+anomaly models. The EDA silhouette of 0.449 uses another feature space and sample,
+so it is not directly comparable to the later modeling silhouette of 0.823. See
+[Evaluation](evaluation.md) for the reported metrics and their limits.
+
+## Modeling protocol
 
 - **Data:** train January–August, validation September–October, test November–December.
-  Every fit uses train only.
+  The published preprocessors and models are fitted on train. A separate stability
+  diagnostic also refits candidates on validation to measure temporal agreement.
 - **Regime candidates (three groups):** K-Means (`n_init=20`), GMM with diagonal
   covariance and GMM with full covariance (`n_init=5`), each on the `regime` feature set
   (primary) and on `regime_with_calendar` (sensitivity).
@@ -34,24 +49,26 @@ match between the notebook and inference lives in `src/regime_anomaly/modeling.p
 | regime_with_calendar | gmm_diag | 0.347 | 0.664 | 0.875 |
 | regime_with_calendar | gmm_full | 0.288 | 0.496 | 0.416 |
 
-Adding calendar inputs makes the GMMs unstable (bootstrap ARI 0.66 and 0.50). The
-silhouette also falls by half, but the two feature sets have 5 and 10 dimensions, so
-those silhouettes are not strictly comparable; the stability result carries the
-decision. Selecting by silhouette also tends to favour K-Means over GMM.
+With calendar inputs, the GMMs show lower bootstrap agreement (ARI 0.664 and 0.496).
+The silhouettes are also lower, but the feature sets have 5 and 10 dimensions, so
+their values are not directly comparable. The selection rule compares candidates
+within the primary `regime` set; K-Means has the highest validation silhouette among
+its eligible candidates. Silhouette can favour compact groups such as those produced
+by K-Means.
 
 ## Selected regimes
 
 Regimes are named by electrical signature (`order_by_profile`), not by usage rank,
 because the two idle regimes have almost the same usage.
 
-| Regime | Median usage | Signature | When |
-| --- | --- | --- | --- |
-| idle, inductive | ~3.2 kWh | lagging reactive energy, lagging PF ~60% | night |
-| idle, capacitive | ~3.9 kWh | **leading** reactive energy, leading PF ~22% | pauses within working hours |
-| production | ~61 kWh | lagging PF ~92% | working hours |
+| Regime | Median usage | Electrical signature |
+| --- | --- | --- |
+| idle, inductive | ~3.2 kWh | lagging reactive energy, lagging PF ~60% |
+| idle, capacitive | ~3.9 kWh | **leading** reactive energy, leading PF ~22% |
+| production | ~61 kWh | lagging PF ~92% |
 
-The capacitive regime suggests reactive-power compensation stays switched on when load
-drops during the day.
+The capacitive profile is compatible with reactive-power compensation during periods
+of lower load. The measurements alone do not confirm which equipment was operating.
 
 ## Serialized bundle
 
@@ -69,18 +86,18 @@ across gaps) and `is_anomaly` (raw flag, minus boundaries when the filter is on)
 
 The published Isolation Forest uses the `anomaly` contextual feature set and a threshold
 calibrated to the top 1% of validation scores (0.6247), rather than a fixed
-`contamination` parameter. Post-hoc tracking by `Load_Type` found uneven signal
-concentration; this is not an error metric because load is not a failure label. A future
-comparison may test alternative contextual scoring, but thresholds and alert persistence
-must be frozen outside the data used for reporting.
+`contamination` parameter. Notebook 01 does not report alert rates by `Load_Type` for
+its exploratory detector. A future comparison may test alternative contextual scoring;
+it would need a protocol fixed before examining evaluation results.
 
-A future supervised `Load_Type` classifier has a separate purpose: predict the known
-regime and be evaluated with a temporal split, macro-F1, and balanced accuracy. It does
-not turn `Load_Type` into a failure label or validate anomaly detection.
+Notebook 03 also evaluates a separate supervised KNN classifier for `Load_Type`, using
+the temporal split. It classifies a reading after its measurements are available. It
+does not turn `Load_Type` into a failure label or validate anomaly detection; see
+[Evaluation](evaluation.md) for its validation and test results.
 
 ## Deferred candidates
 
 DBSCAN/HDBSCAN, hierarchical clustering, K-Medoids, spectral clustering, SOM, UMAP,
 autoencoders, LOF, One-Class SVM, and robust covariance remain documented alternatives.
-The selected baseline met every protocol criterion, so none was needed to answer a
-specific failure.
+They were not fitted or evaluated in notebook 03; the selected K-Means met the
+stated selection criteria among the candidates that were evaluated.

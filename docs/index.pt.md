@@ -34,8 +34,8 @@ operação (consulte [Revisão da equipe](team-review.md) e [Situação](status.
 4. projetar o espaço de variáveis com PCA e t-SNE;
 5. inspecionar baselines de K-Means e GMM com três regimes;
 6. inspecionar sinais de anomalia do Isolation Forest e seu contexto operacional;
-7. comparar um baseline global com detecção contextual;
-8. levar decisões aprovadas para preparação, modelagem e avaliação.
+7. calibrar a detecção contextual de anomalias e examinar o filtro de transições;
+8. documentar o modelo resultante e a validação operacional ainda pendente.
 
 Consulte [Descobertas iniciais](initial-findings.md) para ver as evidências exploratórias,
 e [Modelagem](modeling.md) e [Avaliação](evaluation.md) para os resultados finais.

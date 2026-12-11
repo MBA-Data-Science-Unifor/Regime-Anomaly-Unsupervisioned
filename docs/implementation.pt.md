@@ -91,11 +91,6 @@ base e simulados, regimes, escores, fronteiras e alertas por leitura.
 4. Compare consumo, escores, regimes e alertas. Depois volte o consumo a `0%` e altere
    outra variável para investigar sua influência.
 
-O módulo de cenários também contém testes pontuais nomeados, como “Consumo elevado” e
-“Estresse combinado intenso”, registrados na revisão retrospectiva. Eles alteram uma leitura
-específica e **não são opções separadas da interface atual**. Consulte
-[Avaliação](evaluation.md) para os resultados e os limites desses testes.
-
 ## Componentes
 
 | Componente | Responsabilidade |

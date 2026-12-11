@@ -32,7 +32,7 @@ e [`adjusted_rand_score`](https://scikit-learn.org/stable/modules/generated/skle
 | Matplotlib ≥ 3.11.2 | figuras analíticas estáticas exportadas pelos notebooks | [documentação do Matplotlib](https://matplotlib.org/stable/) |
 | seaborn ≥ 0.13.2 | distribuições estatísticas, relações e mapas de calor | [documentação do seaborn](https://seaborn.pydata.org/) |
 | Plotly ≥ 7.1.0 | gráficos interativos na aplicação de resultados | [documentação Python do Plotly](https://plotly.com/python/) |
-| Streamlit ≥ 1.67.0 | interface somente leitura e futuro upload para inferência | [documentação do Streamlit](https://docs.streamlit.io/) |
+| Streamlit ≥ 1.67.0 | interface de resultados históricos e inferência em arquivos CSV enviados | [documentação do Streamlit](https://docs.streamlit.io/) |
 
 `requests` e `rich` estão declarados como dependências de execução, mas nenhum import
 direto foi encontrado no código ou nos notebooks atuais. A permanência dessas

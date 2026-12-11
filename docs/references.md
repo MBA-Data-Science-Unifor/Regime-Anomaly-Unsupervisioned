@@ -32,7 +32,7 @@ and [`adjusted_rand_score`](https://scikit-learn.org/stable/modules/generated/sk
 | Matplotlib ≥ 3.11.2 | static analytical figures exported by the notebooks | [Matplotlib documentation](https://matplotlib.org/stable/) |
 | seaborn ≥ 0.13.2 | statistical distributions, relationships, and heatmaps | [seaborn documentation](https://seaborn.pydata.org/) |
 | Plotly ≥ 7.1.0 | interactive charts in the result application | [Plotly Python documentation](https://plotly.com/python/) |
-| Streamlit ≥ 1.67.0 | read-only result interface and future inference upload | [Streamlit documentation](https://docs.streamlit.io/) |
+| Streamlit ≥ 1.67.0 | historical result interface and inference on uploaded CSV files | [Streamlit documentation](https://docs.streamlit.io/) |
 
 `requests` and `rich` are declared runtime dependencies, but no direct import was found
 in the current source or notebooks. Their continued inclusion should be reviewed before
