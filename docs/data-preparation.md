@@ -35,10 +35,12 @@ Preparation is documented in `artifacts/notebooks/02_preprocessing.ipynb`. It re
 
 ## Key evidence
 
-- **Load_Type behaves like a time-of-use schedule.** From 00:00 to 08:59 it is always
-  `Light_Load`, and a majority rule on time of day, week status, and month reproduces
-  about 92% of training labels (an in-sample fit over about 1,500 calendar slots). Calendar inputs would let clusters rebuild the tariff
-  table, so the main regime set excludes them and uses calendar only to describe clusters.
+- **`Load_Type` is strongly associated with the calendar.** From 00:00 to 08:59 it is
+  always `Light_Load` in the training data. A majority rule using the 15-minute slot,
+  week status, and month reproduces 92.3% of training labels **on the same data used to
+  construct the rule**; using hour instead of the 15-minute slot gives 87.2%. This is
+  compatible with a time-of-use schedule, but does not establish how labels were assigned.
+  The main regime set excludes calendar inputs so the clusters describe electrical profiles.
 - **CO2 is excluded** from all feature sets: Pearson ≈ 0.99 with usage, only eight
   distinct values, 58% zeros. It stays available for profiling.
 - **Extremes are kept.** Finding unusual observations is a project goal; clipping would
@@ -55,9 +57,10 @@ before and after transformation; model and feature-set comparison is in [Modelin
 
 ## Leakage boundary
 
-Load_Type is never a feature (`assert_no_label` guards every feature set). It was
-inspected on the training period only, to understand its meaning, and is otherwise
-reserved for external assessment. Fitted transformers are not serialized during
+`Load_Type` is never a feature (`assert_no_label` guards every feature set). Notebook 02
+examines its calendar relationship on training data; notebook 01 also reports its
+full-year descriptive frequency, and notebook 03 uses labels for external evaluation
+and a separate supervised experiment. Fitted transformers are not serialized during
 preparation; notebook 03 refits them on train and stores them with the final model.
 
 ## Preparation outputs

@@ -43,7 +43,7 @@ pilot. Meaningful precision and recall require appropriate labels and sampling.
   the known cardinality of `Load_Type`, without using label values to fit the clusters.
 - Rank unusual readings with Isolation Forest for investigation, documenting the
   threshold and transition filter.
-- Compare supervised KNN and alternatives for classifying `Load_Type` after the same
+- Compare supervised KNN configurations for classifying `Load_Type` after the same
   interval is measured; this uses training labels and does not validate faults.
 - Use PCA and t-SNE for exploratory visualization, not to establish the group count.
 

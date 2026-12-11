@@ -32,5 +32,5 @@ carga.
 SHA-256, o identificador UCI, o DOI e a licença. A cópia de referência tem 2.731.389
 bytes e SHA-256
 `9b1cee6f9cb9cd9df2b95814ca90a9a2ff15b7f5f1fba0fae3c643e82072eacc`; o `uv run
-regime-analysis` informa `alterado` se uma cópia local for diferente. A data de obtenção
-não é registrada, porque o arquivo não foi versionado quando baixado pela primeira vez.
+regime-analysis` informa `alterado` se uma cópia local for diferente. Os notebooks e
+metadados disponíveis não registram quando o arquivo bruto foi obtido.

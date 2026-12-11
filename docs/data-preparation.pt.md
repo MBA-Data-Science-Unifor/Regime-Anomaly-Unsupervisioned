@@ -37,13 +37,12 @@ A preparação está documentada em `artifacts/notebooks/02_preprocessing.ipynb`
 
 ## Principais evidências
 
-- **`Load_Type` apresenta forte relação com o calendário, compatível com faixas tarifárias.** De 00:00 a 08:59 ele é
-  sempre `Light_Load`, e uma regra de maioria sobre hora do dia, situação da semana e mês
-  reproduz cerca de 92% dos rótulos de treino (um ajuste dentro da amostra, sobre cerca de 1.500 faixas de calendário). Entradas de calendário permitiriam que os
-  grupos reconstruíssem essa associação; por isso, o conjunto principal de regimes as
-  exclui e usa o calendário apenas para descrever os grupos.
-  Isso não comprova como os rótulos foram atribuídos ou se cada leitura foi validada por
-  uma pessoa.
+- **`Load_Type` apresenta forte relação com o calendário.** De 00:00 a 08:59 ele é
+  sempre `Light_Load` no treino. Uma regra de maioria por intervalo de 15 minutos,
+  situação da semana e mês reproduz 92,3% dos rótulos **na própria amostra usada para
+  construí-la**; com hora em vez do intervalo, a concordância é 87,2%. Isso é compatível
+  com faixas horárias, mas não comprova como os rótulos foram atribuídos. O conjunto
+  principal de regimes exclui o calendário para descrever perfis elétricos.
 - **O CO2 é excluído** de todos os conjuntos de variáveis: Pearson ≈ 0,99 com o consumo,
   apenas oito valores distintos e 58% de zeros. Ele continua disponível para a
   caracterização dos perfis.
@@ -63,8 +62,9 @@ de variáveis está em [Modelagem](modeling.md).
 ## Limite contra vazamento
 
 `Load_Type` nunca é uma variável (`assert_no_label` protege todos os conjuntos de
-variáveis). Ele foi inspecionado apenas no período de treino, para entender seu
-significado, e fora isso fica reservado para a avaliação externa. Os transformadores
+variáveis). O notebook 02 examina sua relação com o calendário no treino; o notebook 01
+também apresenta sua frequência descritiva no ano inteiro, e o notebook 03 usa os rótulos
+na avaliação externa e em um experimento supervisionado separado. Os transformadores
 ajustados não são serializados durante a preparação; o notebook 03 os reajusta no treino
 e os armazena junto com o modelo final.
 

@@ -54,9 +54,9 @@ espaço transformado. PCA e t-SNE mostram regiões estruturadas, mas as projeç�
 provam a existência nem o significado de negócio dos grupos.
 
 Nos diagnósticos de K-Means em uma amostra reproduzível, K=3 apresenta a maior silhueta
-testada, aproximadamente 0,449. O baseline completo com três grupos contém atualmente
-13.074, 14.378 e 7.588 observações. Isso apoia a continuidade da investigação, mas não é
-uma validação externa.
+testada, aproximadamente 0,449. Isso apoia a continuidade da investigação, mas não é
+uma validação externa. O notebook exporta os tamanhos dos grupos para um CSV local, mas
+não os exibe na saída armazenada.
 
 ![Diagnósticos de cotovelo e silhueta do K-Means](assets/images/kmeans-diagnostics.png)
 
@@ -65,25 +65,15 @@ hipótese do problema e a maior silhueta entre K=2…8 nesta execução; isso su
 segmentação plausível, não equivalência com as categorias externas de `Load_Type`.*
 
 No diagnóstico de GMM, o BIC continua melhorando até os oito componentes testados,
-enquanto o modelo condicionado pelo problema permanece fixado em três. Isso sugere uma
-subestrutura estatística dentro dos três regimes operacionais, não uma evidência de que
-o problema de negócio tenha oito regimes.
+enquanto o modelo condicionado pelo problema permanece fixado em três. Isso não
+estabelece oito regimes operacionais nem explica por que o ajuste melhora.
 
 O Isolation Forest sinaliza 701 observações sob uma taxa de contaminação presumida de
 2%. Esses registros são candidatos à investigação, não falhas confirmadas.
 
-O cruzamento pós-hoc com `Load_Type` mostra uma concentração desigual dos sinais: 0,88%
-em `Light_Load`, 3,52% em `Medium_Load` e 2,76% em `Maximum_Load`. Como `Load_Type`
-descreve carga — e não falha — essa diferença não mede acurácia nem erro do detector. Ela
-indica que um score global pode confundir contextos operacionais distintos e motiva a
-comparação futura com uma detecção contextual por perfil não supervisionado, hora e tipo
-de dia.
-
-A figura pós-hoc correspondente permanece como artefato local gerado; as conclusões
-publicadas estão registradas em [Avaliação](evaluation.md).
-
-A distribuição pós-hoc permanece fora do treinamento e descreve concentração de alertas,
-não incidência comprovada de falhas.
+O notebook 01 não apresenta taxas de alertas por `Load_Type`. Seu Isolation Forest global
+é um baseline distinto do modelo contextual calibrado no notebook 03; nenhum dos dois
+dispõe de rótulos de falha para medir acurácia da detecção.
 
 ## Próximas verificações
 

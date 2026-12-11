@@ -35,10 +35,6 @@ position. The cards above describe the complete period. Original `Load_Type` lab
 when provided, are not recalculated after simulated changes. A CSV download contains
 the per-reading results.
 
-Named single-reading tests such as “high consumption” and “intense combined stress”
-were recorded in the retrospective review and are not separate options in the current interface.
-See [Evaluation](evaluation.md) for their recorded results and limitations.
-
 ## Components
 
 | Component | Responsibility |

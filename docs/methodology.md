@@ -19,7 +19,8 @@ clustering, projections, or anomaly detection.
 5. **Modeling:** compare candidate methods under a frozen protocol.
 6. **Evaluation:** assess geometry, stability, temporal robustness, and only then
    optional agreement with external categories.
-7. **Publication:** write approved artifacts and expose them read-only.
+7. **Publication:** write the analytical artifacts and expose them read-only in the
+   dashboard; operational approval remains pending.
 
 ## Techniques used in the EDA
 
@@ -40,11 +41,12 @@ problem definition.
 Density-based, hierarchical, spectral, medoid, neural representation, and alternative
 anomaly methods are documented in the EDA notebook with their intended use, limitations,
 and conditions for reconsideration. Supervised estimators and label-based metrics are
-deliberately excluded from this phase.
+excluded from the EDA's unsupervised model fitting. Notebook 03 later reports external
+agreement and a separate supervised `Load_Type` experiment.
 
 ## Reproducibility and publication
 
-Seeds, transformations, parameters, and assumptions must be recorded. Notebooks are the
-investigation record; approved reusable logic moves to src/regime_anomaly. Raw data,
-figures, tables, models, and large derived files are regenerated locally and excluded
-from Git.
+Seeds, transformations, parameters, and assumptions are recorded in the notebooks.
+Reusable logic shared with inference lives in `src/regime_anomaly`. The raw CSV,
+published data, model files and metadata are tracked in Git; exploratory figures and
+tables are regenerated locally.

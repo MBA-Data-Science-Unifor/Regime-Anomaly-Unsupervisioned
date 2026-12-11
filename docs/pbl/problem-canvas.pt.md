@@ -75,7 +75,7 @@ rótulos adequados e uma amostragem documentada.
   conhecida do rótulo e é uma restrição externa, não uma descoberta independente.
 - **Anomalias:** ordenar leituras por atipicidade com Isolation Forest, com limiar e
   filtro explicitados, para investigação posterior.
-- **Comparação supervisionada:** usar KNN e alternativas para classificar `Load_Type`
+- **Comparação supervisionada:** comparar configurações de KNN para classificar `Load_Type`
   com as medições do mesmo intervalo e comparar com referências. Essa tarefa usa
   rótulos no treino e não valida falhas nem prevê consumo antes da medição.
 - **Redução de dimensionalidade:** usar PCA e t-SNE para visualização exploratória;

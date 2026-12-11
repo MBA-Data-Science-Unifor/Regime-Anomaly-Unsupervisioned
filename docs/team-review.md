@@ -1,96 +1,67 @@
 # Team Review
 
-The analysis and prototype are complete. Three pending items depend on people, not code.
-This page records the evidence and questions for operational validation.
+The notebooks document model selection and historical evaluation. The regime names and
+the value of the alerts still need review by people familiar with the plant. Each
+reading covers the 15 minutes ending at its corrected timestamp (notebook 02).
 
-Time convention: each reading covers 15 minutes. Times below are shown as intervals
-(`12:00–12:15`), the period the reading measures.
+## 1. Decisions for project team review
 
-## 1. Decisions for approval (project team)
-
-| # | Decision | Evidence | If rejected |
+| # | Decision used in notebooks 02–03 | Evidence presented there | Question for review |
 | --- | --- | --- | --- |
-| D1 | Move the 24:00 reading to the next midnight | 365 backward jumps with a naive parse | no valid alternative; ordering and split break |
-| D2 | Chronological split Jan–Aug / Sep–Oct / Nov–Dec | adjacent readings are dependent | redo notebooks 02 and 03 |
-| D3 | Calendar **excluded** from regime features | a calendar majority rule reproduces ~92% of training Load_Type (in-sample, ~1,500 slots; hour + week status + month alone: 87%); with calendar, GMMs become unstable (silhouette 0.82 → 0.38, but measured in 5 vs 10 dimensions, so not strictly comparable) | switch to `regime_with_calendar` (already measured) |
-| D4 | CO2 excluded | Pearson 0.99 with usage, eight distinct values | usage weighs double in distances |
-| D5 | `log1p` energy, `log1p(100 − PF)` power factor | usage skewness 1.14 → 0.43 | redo selection |
-| D6 | Extremes kept | anomalies are a project goal | detector loses the unusual cases |
-| D7 | Selection rule (bootstrap ARI ≥ 0.80, smallest group ≥ 5%, best silhouette) | fixed before results | result unchanged: K-Means also leads on temporal stability |
-| D8 | 1% alert rate calibrated on validation | 0.84% on test; Jaccard 0.87 across seeds | change `ALERT_RATE` in notebook 03 |
-| D9 | Calendar reference without month (protocol deviation) | Nov–Dec absent from training | affects the reference only |
+| D1 | Move each day-closing `00:00` reading to the next midnight | Notebook 02 shows 365 backward jumps under a naive parse and a continuous 15-minute series after correction. | Confirm the source's end-of-interval convention. |
+| D2 | Split chronologically: Jan–Aug / Sep–Oct / Nov–Dec | Notebook 02 reports 23,328 / 5,856 / 5,856 readings. | Is this historical split appropriate for the intended use? |
+| D3 | Exclude calendar variables from the main regime features | An in-sample calendar majority rule matches 92.3% of training `Load_Type` labels; notebook 03 compares the electrical and calendar feature sets separately. | Should the main groups describe electrical measurements? |
+| D4 | Exclude CO₂ from model features | Training Pearson correlation with consumption is 0.986; CO₂ has eight distinct values. | Keep it available for describing groups? |
+| D5 | Transform energy with `log1p` and power factor with `log1p(100 − PF)` | Notebook 02 reports consumption skewness changing from 1.142 to 0.429. | Are these transformations suitable for later data? |
+| D6 | Retain extreme readings | Detecting unusual readings is a project objective; notebook 02 does not remove them. | Are there known measurement errors that need separate handling? |
+| D7 | Select among eligible three-group models by validation silhouette | Notebook 03 applies bootstrap ARI ≥ 0.80 and smallest-group share ≥ 5%; electrical K-Means has silhouette 0.823 and bootstrap ARI 0.999. | Do these internal criteria serve the intended analysis? |
+| D8 | Set the raw alert threshold at the validation score's 99th percentile | Notebook 03 reports 59 raw alerts in validation and 49 in the historical test. | What review volume can the operation support? |
+| D9 | Use hour and week status for the calendar reference | Notebook 03 omits month from that reference because November and December are absent from training; it reports test ARI 0.494 for the reference. | Is this deviation from the proposed reference acceptable? |
 
-D3 and D8 change how results are read the most.
+These decisions describe the published analysis; the notebooks do not record formal
+plant approval.
 
-## 2. Regime names (plant staff)
+## 2. Regime names for plant review
 
-The evidence supports the three names:
+Notebook 03 assigns names from the **training electrical profiles**. Its reported
+medians are:
 
-- **idle, inductive** — one long, regular night block (median episode 9.75 h), no leading
-  current;
-- **idle, capacitive** — short episodes, 496 of 838 between two production blocks
-  (pauses, peaking at 12:00 on weekdays) and 267 between production and the night block
-  (end of shift); covers much of the day at weekends;
-- **production** — weekday working hours (~94% of readings from 08:00 to 17:00, except
-  12:00–13:00).
+| Proposed name | Consumption | Electrical profile |
+| --- | ---: | --- |
+| Idle, inductive | 3.20 kWh | 4.61 kVarh lagging reactive energy; 59.75% lagging power factor |
+| Idle, capacitive | 3.92 kWh | 16.96 kVarh leading reactive energy; 21.58% leading power factor |
+| Production | 60.66 kWh | 28.69 kVarh lagging reactive energy; 91.84% lagging power factor |
 
-**Leading current follows the clock, not the load.** Among low-load readings
-(< 10 kWh), leading current is present in 0% before 08:30, 35% in 08:30–08:45, 100% from
-08:45–09:00 until 21:45–22:00, 65% in 22:00–22:15, and 3% after. At night, with the same
-load, it appears in only 1.4%. This is consistent with reactive-power compensation
-(a capacitor bank) switched on a timer from about 08:40 to 22:05.
+The labels describe measured profiles. The notebooks do not identify equipment states
+or establish what causes the leading reactive energy.
 
 **Questions for plant staff**
 
-1. Is there a scheduled break around 12:00–13:00 on weekdays?
-2. Is the capacitor bank switched by timer, roughly 08:40–22:05, including weekends?
-3. Does the plant run partially during the day on Saturdays and Sundays?
-4. Do the names fit, or are there better internal terms (e.g., "night shutdown",
-   "compensated standby")?
+1. Do the three names match the plant's actual operating states?
+2. Does the leading reactive energy relate to compensation equipment or another process?
+3. Do the daily and weekly patterns shown in notebooks 01 and 03 match the operating schedule?
+4. Which terms should appear in operational reports?
 
-If question 2 is confirmed, the capacitive regime is an **over-compensation** window: the
-capacitors stay on while load is low, which may be billed as excess leading reactive
-energy.
+## 3. Alert triage for operations
 
-## 3. Alert triage (operations)
+Notebook 03 calibrates an Isolation Forest threshold of 0.6247 on validation. Its
+transition filter marks a boundary when a reading's predicted regime differs from a
+neighbor's. The reported counts are:
 
-Each alert gets two objective marks:
+| Period | Raw alerts | Alerts after boundary filter | Raw alerts on boundaries |
+| --- | ---: | ---: | ---: |
+| Validation | 59 | 7 | 52 |
+| Historical test | 49 | 5 | 44 |
 
-- **boundary** — its regime differs from the previous or next reading;
-- **recurring** — the same weekday and interval alerted in at least three distinct weeks.
+The validation boundary concentration is 9.5 times the share of boundary readings,
+which triggered the filter rule in notebook 03. This shows an association with
+predicted regime changes; it does not establish that those changes are routine or that
+filtering is safe. The notebook also reports that 40.7% of raw validation alerts share
+a weekday and time with alerts in at least three different weeks. Recurrence alone
+does not identify a cause.
 
-**Most alerts are regime transitions.** Boundary readings are 11.1% of all readings but
-81.3% of alerts (88% on validation, 90% on test). A 15-minute reading that spans a state
-change sits halfway between both states and looks unusual. The two most frequent
-patterns are the capacitor switching off (22:00–22:15, up to 32 weeks) and the start of
-the weekday break (12:00–12:15, 20–29 weeks).
-
-| Priority | Suggested category | Alerts | Train | Validation | Test |
-| --- | --- | --- | --- | --- | --- |
-| 1 | isolated — investigate | 38 | 36 | 2 | 0 |
-| 2 | recurring pattern | 70 | 60 | 5 | 5 |
-| 3 | one-off transition | 50 | 30 | 13 | 7 |
-| 4 | scheduled transition | 421 | 345 | 39 | 37 |
-
-Training scores are in-sample (the Isolation Forest was fitted on train), so the
-training alert rate (~2%) is not comparable with validation and test (~1%).
-
-**The isolated alerts form two episodes worth investigating:**
-
-- **15–23 July, 02:15–03:00** — leading current at night on most nights, outside the
-  capacitor schedule. Candidate: compensation left on overnight for about a week
-  (timer change, maintenance, or fault);
-- **22 May, 09:00–10:00** — medium load (~25 kWh) with leading current.
-
-**Triage sheet.** `artifacts/tables/revisao_alertas_triagem.csv` lists all 579 alerts by
-priority and score, with an empty `parecer_operacao` column. Allowed values: `rotina`
-(known scheduled event), `transicao` (normal state change), `falha` (real equipment or
-process problem), `investigar` (unknown), `dado` (measurement or recording error).
-Once filled, the detector's precision can be measured for the first time.
-
-## Transition filter (applied in v1.1)
-
-Section 10 of notebook 03 applies the boundary filter: 59 → 7 validation alerts and 49 → 5 test
-alerts. The triage sheet keeps all 579 unfiltered alerts so operations can still confirm
-that transitions are of no interest; if they are, republish with
-`transition_filter=False`.
+**Proposed review:** inspect alerts retained and suppressed by the filter, record
+whether each is a routine event, a relevant incident, or uncertain, and review a sample
+of readings without alerts. Plant feedback is needed before estimating fault-detection
+quality or choosing an operational alert rate. The published `is_anomaly_raw` and
+`anomaly_score` fields preserve the unfiltered signals for that review.

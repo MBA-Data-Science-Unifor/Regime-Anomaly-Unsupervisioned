@@ -46,9 +46,10 @@ nova execução. Para a situação atual, consulte [Avaliação](evaluation.md) 
 - O filtro publicado reduziu os alertas de 59 para 7 na validação e de 49 para 5 no
   teste. Também pode suprimir eventos relevantes; os escores e alertas brutos foram
   mantidos, e a decisão de manter o filtro aguarda avaliação operacional.
-- A regra do filtro foi formulada após a revisão de evidências que incluíam o teste;
-  seus números não são um teste cego independente. A recorrência calculada sobre o
-  ano completo é retrospectiva: em uso contínuo deve considerar apenas o passado.
+- O notebook 03 avalia o teste antes de introduzir o filtro de transições; portanto, os
+  números do filtro nesse mesmo período são retrospectivos, não um teste cego
+  independente. O cálculo de recorrência apresentado no notebook usa apenas os alertas
+  da validação.
 
 ## 4. Revisão da qualidade e concordância externa
 

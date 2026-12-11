@@ -2,7 +2,8 @@
 
 The base model was evaluated on November–December after the model, preprocessing and
 anomaly threshold were fixed. Earlier exploratory analysis covered the full year, so
-this is not a fully independent test. Values come from `artifacts/metadata/final_metrics.json`.
+this is not a fully independent test. The main values come from
+`artifacts/metadata/final_metrics.json` and the outputs of notebook 03.
 
 ## Internal evidence on test
 
@@ -11,25 +12,33 @@ this is not a fully independent test. Values come from `artifacts/metadata/final
 | Silhouette | 0.823 | 0.768 |
 | Davies–Bouldin | 0.261 | 0.332 |
 | Smallest group share | 21.3% | 24.3% |
-| Alert rate (target 1%) | 1.00% | 0.84% |
+| Raw alert rate (assumed 1%) | 1.01% | 0.84% |
 
 Regime shares stay close across periods: idle inductive 38% / 42% / 41%, idle
 capacitive 24% / 21% / 24%, production 38% / 37% / 34% (train / validation / test).
 
 Mean silhouette by regime on validation / test was 0.921 / 0.813 (idle inductive),
 0.889 / 0.843 (idle capacitive), and 0.670 / 0.662 (production), on samples of
-5,000 readings per split. These internal measures do not establish operational truth.
+5,000 readings per split. Production has the lowest mean silhouette in this diagnostic.
+These internal measures do not establish operational truth.
 
 
-# Anomaly evidence
+## Anomaly evidence
 
 - the Isolation Forest threshold is 0.6247: the 99th percentile of validation scores;
-- the top 1% on validation overlaps 87% on average across five seeds (Jaccard), which
-  supports reproducibility of the highest-ranked signals;
-- around 40% of validation alerts recur at the same weekday and time in three or more
+- the top 1% on validation overlaps 87.4% on average between the reference model and
+  models fitted with four other seeds (Jaccard), which supports reproducibility of
+  the highest-ranked signals;
+- 40.7% of validation alerts recur at the same weekday and time in three or more
   weeks, so recurrence is operational context rather than proof of a fault.
-
 - the 1% rate is an operating assumption: there are no fault labels to estimate it.
+
+Notebook 03 reports score medians, 95th and 99th percentiles, and raw alert rates for
+each split. The 99th percentiles are 0.635 on train, 0.625 on validation, and 0.620
+on test; raw alert rates are 2.02%, 1.01%, and 0.84%, respectively. Differences may
+reflect seasonal variation and do not measure fault detection accuracy. Train scores
+are descriptive because the detector was fitted on the same readings. Source:
+`modelagem_diagnostico_escores_anomalia.csv`.
 
 ## External agreement with Load_Type
 
@@ -47,11 +56,6 @@ versus 53.1% for the training-majority baseline. Recall is 93.6% for Light_Load,
 36.4% for Maximum_Load, and 47.9% for Medium_Load. The decline between periods
 requires investigation; prior full-year exploration limits test independence. This
 classifies an already measured interval and does not validate anomaly detection.
-Notebook 04 additionally compares alternatives: Extra Trees with calendar features
-reached validation macro F1 0.954, but test macro F1 was 0.593, approximately the
-same as KNN. Removing one correlated feature changed validation silhouette from 0.821
-to 0.827 in a different feature space; this does not by itself justify replacement.
-
 Mapping each cluster to its most frequent training label gives test accuracy 59.6%,
 balanced accuracy 55.9%, and macro F1 54.0%, versus 53.1% for the majority training
 class. One-vs-rest AUC is 0.881 for Light_Load, 0.708 for Maximum_Load, and 0.749
@@ -65,11 +69,12 @@ fault labels are available for anomaly precision or ROC.
 | sensitivity (`regime_with_calendar` / K-Means) | 0.355 | 0.315 |
 | calendar majority rule (hour × week status, uses train labels) | 0.494 | 0.342 |
 
-Agreement is moderate and below a pure calendar rule. This is expected: Load_Type is a
-time-of-use tariff schedule, while the regimes describe the plant's electrical state.
-The model separates idle from production but does not split Medium from Maximum load,
-which are both production electrically (92% of the idle-inductive regime is
-`Light_Load`).
+Agreement with `Load_Type` is below that of the calendar rule. This is consistent
+with notebook 02's finding that `Load_Type` is strongly associated with weekday and
+hour, while the selected clusters were fitted to electrical measurements. The source
+of the labels is not confirmed by this comparison. The production cluster contains
+both `Medium_Load` and `Maximum_Load` readings, and about 92% of the idle-inductive
+cluster is `Light_Load` on test. These associations do not validate the regime names.
 
 !!! note "Protocol deviation"
     The protocol specified the calendar reference with hour, week status **and month**.
@@ -77,9 +82,8 @@ which are both production electrically (92% of the idle-inductive regime is
     constant (ARI = 0). The reference uses hour and week status. This affects only the
     reference, not model selection, which was already frozen.
 
-`Load_Type` may also be used in a post-hoc table to describe which load regimes occur
-among signals. That table is not an anomaly metric: it must not calibrate the threshold,
-equalize class rates, or turn an alert into a confirmed failure.
+The notebooks do not present fault labels or a post-hoc table of anomaly rates by
+`Load_Type`. Such a table would not measure fault detection quality.
 
 ## Transition filter (model v1.1)
 
@@ -87,39 +91,39 @@ equalize class rates, or turn an alert into a confirmed failure.
 
 *Figure — Alert counts before and after filtering, stored output from notebook 03.*
 
-Section 10 of notebook 03 suppresses alerts on regime boundaries, keeping the v1.0 threshold. The
-decision rule required boundary alerts to be at least 3× the boundary reading share on
-validation; the observed lift was 9.5×. The rule was written after retrospective review had
-already shown that 88% of validation alerts (90% on test) fall on boundaries, so it
-documents the decision rather than testing it blind.
+Section 10 of notebook 03 suppresses alerts on regime boundaries, keeping the v1.0
+threshold. Its activation rule requires boundary alerts to be at least 3× as common
+as expected from the boundary reading share on validation. The observed lift was
+9.5×: 88% of validation alerts occurred on boundaries, compared with about 9% of
+validation readings. The notebook also inspected test boundary rates while evaluating
+this change, so the test is descriptive rather than an independent confirmation of
+the filter.
 
 | Split | Alerts v1.0 | Alerts v1.1 | Rate v1.1 |
 | --- | --- | --- | --- |
 | validation | 59 | 7 | 0.12% |
 | test | 49 | 5 | 0.09% |
 
-Ten of the 12 remaining alerts share one signature: medium load (10–31 kWh) with
-leading current on weekend mornings, the same profile as the 22 May episode. The other
-two are also weekend readings at medium load: Saturday 6 October 12:30 (production
-regime, 24 kWh) and Sunday 21 October 16:30. In the July night episode,
-7 of 29 alerts are suppressed because the event itself creates regime changes; 22 remain.
-Recalibrating the threshold on non-boundary readings instead would produce 54 validation
-alerts, mostly marginal.
+As a sensitivity check, recalibrating the threshold to the 99th percentile of
+non-boundary validation readings would lower it to 0.5956 and produce 54 validation
+alerts, compared with 7 when keeping the v1.0 threshold and applying the filter.
 
-Caveats: the recurrence analysis and the boundary shares in the retrospective review looked at the
-whole year, test included, before this change was made, so the v1.1 test figures are
-not an independent evaluation of the filter; and in continuous operation an alert is delayed by
-15 minutes, because a boundary needs the next reading. `is_anomaly_raw` and
-`anomaly_score` remain published.
+The filter can suppress a relevant event that coincides with a regime change. In
+continuous operation, confirming whether a reading lies on a boundary can require
+the following reading, up to 15 minutes later. `is_anomaly_raw` and `anomaly_score`
+remain published so suppressed alerts can still be reviewed.
 
 ## Guardrails respected
 
-- Load_Type never entered a fit and was used for agreement only after freezing. It was
-  inspected on train only, in notebook 02, and that inspection did shape one design
-  choice: excluding calendar features from the regime set (D3). This is a deliberate,
-  disclosed use of the label before freezing;
+- `Load_Type` was excluded from fitting the unsupervised regime and anomaly models.
+  Its cardinality informed the three-group hypothesis, and its train-only inspection
+  in notebook 02 informed the choice to exclude calendar features from the primary
+  regime set. After unsupervised model selection, train labels were also used to map
+  clusters to classes for the external comparison. The separate supervised KNN
+  experiment uses `Load_Type` as its training label;
 - the anomaly threshold was chosen on validation and reported on test;
-- PCA/t-SNE were not used for selection; all metrics are in the transformed space.
+- PCA/t-SNE were not used for selection; internal clustering metrics were calculated
+  in the transformed feature space.
 
 ## Limitations
 

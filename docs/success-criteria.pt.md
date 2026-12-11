@@ -30,7 +30,8 @@
 
 ## Entrega
 
-- manter artefatos gerados ou pesados fora do Git;
+- manter dados, modelos e metadados publicados no snapshot versionado e regenerar
+  tabelas e figuras exploratórias localmente;
 - reproduzir os artefatos a partir dos notebooks (`uv run invoke notebooks`) e
   verificá-los com `uv run regime-analysis`;
 - construir o MkDocs em modo estrito;

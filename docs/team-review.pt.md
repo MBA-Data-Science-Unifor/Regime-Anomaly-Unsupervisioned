@@ -1,105 +1,69 @@
 # Revisão da Equipe
 
-A análise e o protótipo estão concluídos. Três itens pendentes dependem de pessoas, não de código.
-Esta página registra as evidências e perguntas para a validação operacional.
+Os notebooks documentam a seleção do modelo e a avaliação histórica. Os nomes dos
+regimes e a utilidade dos alertas ainda precisam da revisão de pessoas familiarizadas
+com a planta. Cada leitura cobre os 15 minutos encerrados no horário corrigido pelo
+notebook 02.
 
-Convenção de horário: cada leitura cobre 15 minutos. Os horários abaixo são mostrados
-como intervalos (`12:00–12:15`), o período que a leitura mede.
+## 1. Decisões para revisão da equipe do projeto
 
-## 1. Decisões para aprovação (equipe do projeto)
-
-| # | Decisão | Evidência | Se rejeitada |
+| # | Decisão usada nos notebooks 02–03 | Evidência apresentada | Pergunta para revisão |
 | --- | --- | --- | --- |
-| D1 | Mover a leitura das 24:00 para a meia-noite seguinte | 365 saltos para trás com uma interpretação ingênua | não há alternativa válida; a ordenação e a divisão quebram |
-| D2 | Divisão cronológica jan–ago / set–out / nov–dez | leituras adjacentes são dependentes | refazer os notebooks 02 e 03 |
-| D3 | Calendário **excluído** das variáveis de regime | uma regra de maioria por calendário reproduz ~92% do `Load_Type` de treino (dentro da amostra, ~1.500 faixas; só hora + status da semana + mês: 87%); com calendário, os GMMs ficam instáveis (silhueta 0,82 → 0,38, mas medida em 5 contra 10 dimensões, logo não estritamente comparável) | trocar para `regime_with_calendar` (já medido) |
-| D4 | CO2 excluído | Pearson 0,99 com o consumo, oito valores distintos | o consumo pesa em dobro nas distâncias |
-| D5 | `log1p` na energia, `log1p(100 − PF)` no fator de potência | assimetria do consumo 1,14 → 0,43 | refazer a seleção |
-| D6 | Extremos mantidos | anomalias são um objetivo do projeto | o detector perde os casos incomuns |
-| D7 | Regra de seleção (ARI de bootstrap ≥ 0,80, menor grupo ≥ 5%, melhor silhueta) | fixada antes dos resultados | resultado inalterado: o K-Means também lidera em estabilidade temporal |
-| D8 | Taxa de alertas de 1% calibrada na validação | 0,84% no teste; Jaccard 0,87 entre sementes | alterar `ALERT_RATE` no notebook 03 |
-| D9 | Referência de calendário sem mês (desvio de protocolo) | nov–dez ausentes do treino | afeta apenas a referência |
+| D1 | Mover cada leitura `00:00` que encerra o dia para a meia-noite seguinte | O notebook 02 mostra 365 saltos para trás na interpretação direta e uma série contínua de 15 minutos após a correção. | Confirmar a convenção de fim de intervalo da fonte. |
+| D2 | Dividir cronologicamente: jan–ago / set–out / nov–dez | O notebook 02 registra 23.328 / 5.856 / 5.856 leituras. | Essa divisão histórica atende ao uso previsto? |
+| D3 | Excluir calendário das variáveis principais de regime | Uma regra de maioria de calendário reproduz 92,3% dos rótulos de `Load_Type` no próprio treino; o notebook 03 compara separadamente os conjuntos elétrico e com calendário. | Os grupos principais devem descrever as medições elétricas? |
+| D4 | Excluir CO₂ das variáveis de modelagem | A correlação de Pearson com o consumo no treino é 0,986; CO₂ tem oito valores distintos. | Mantê-lo disponível para descrever os grupos? |
+| D5 | Transformar energia com `log1p` e fator de potência com `log1p(100 − PF)` | O notebook 02 registra assimetria do consumo de 1,142 antes e 0,429 depois. | Essas transformações servem para dados posteriores? |
+| D6 | Preservar valores extremos | Encontrar leituras incomuns é objetivo do projeto; o notebook 02 não as remove. | Há erros de medição conhecidos que exigem tratamento específico? |
+| D7 | Selecionar entre modelos elegíveis de três grupos pela silhueta na validação | O notebook 03 aplica ARI médio de bootstrap ≥ 0,80 e menor grupo ≥ 5%; K-Means elétrico tem silhueta 0,823 e ARI de bootstrap 0,999. | Esses critérios internos servem à análise pretendida? |
+| D8 | Definir o limiar de alerta bruto no percentil 99 dos escores de validação | O notebook 03 registra 59 alertas brutos na validação e 49 no teste histórico. | Qual volume de revisão a operação consegue atender? |
+| D9 | Usar hora e situação da semana na referência de calendário | O notebook 03 omite mês nessa referência porque novembro e dezembro não aparecem no treino; registra ARI 0,494 para ela no teste. | Esse desvio da referência proposta é aceitável? |
 
-D3 e D8 são as que mais mudam a leitura dos resultados.
+Essas decisões descrevem a análise publicada; os notebooks não registram aprovação
+formal da planta.
 
-## 2. Nomes dos regimes (equipe da planta)
+## 2. Nomes dos regimes para revisão com a planta
 
-O notebook 03 publica separadamente o KNN supervisionado selecionado pela validação, junto ao seu pré-processamento. No replay, suas previsões de `Load_Type` são apresentadas ao lado dos regimes do K-Means e dos rótulos originais quando disponíveis. A comparação com rótulos originais após alterar as entradas é descritiva: esses rótulos não são recalculados para o cenário. O teste é retrospectivo e não valida o detector de falhas; o KNN não altera os modelos não supervisionados.
+O notebook 03 atribui nomes a partir dos **perfis elétricos do treino**. As medianas
+apresentadas são:
 
-As evidências sustentam os três nomes:
+| Nome proposto | Consumo | Perfil elétrico |
+| --- | ---: | --- |
+| Ocioso indutivo | 3,20 kWh | 4,61 kVarh de energia reativa atrasada; fator de potência atrasado de 59,75% |
+| Ocioso capacitivo | 3,92 kWh | 16,96 kVarh de energia reativa adiantada; fator de potência adiantado de 21,58% |
+| Produção | 60,66 kWh | 28,69 kVarh de energia reativa atrasada; fator de potência atrasado de 91,84% |
 
-- **ocioso indutivo** — um bloco noturno longo e regular (episódio mediano de 9,75 h),
-  sem corrente adiantada;
-- **ocioso capacitivo** — episódios curtos, 496 de 838 entre dois blocos de produção
-  (pausas, com pico às 12:00 em dias úteis) e 267 entre a produção e o bloco noturno (fim
-  de turno); cobre boa parte do dia nos fins de semana;
-- **produção** — horário de trabalho em dias úteis (~94% das leituras das 08:00 às
-  17:00, exceto 12:00–13:00).
-
-**A corrente adiantada segue o relógio, não a carga.** Entre as leituras de baixa carga
-(< 10 kWh), a corrente adiantada está presente em 0% antes das 08:30, 35% em
-08:30–08:45, 100% de 08:45–09:00 até 21:45–22:00, 65% em 22:00–22:15 e 3% depois. À
-noite, com a mesma carga, ela aparece em apenas 1,4%. Isso é consistente com uma
-compensação de potência reativa (um banco de capacitores) ligada por temporizador de
-cerca de 08:40 a 22:05.
+Os nomes descrevem perfis medidos. Os notebooks não identificam estados de equipamentos
+nem estabelecem a causa da energia reativa adiantada.
 
 **Perguntas para a equipe da planta**
 
-1. Existe uma pausa programada por volta de 12:00–13:00 nos dias úteis?
-2. O banco de capacitores é acionado por temporizador, aproximadamente das 08:40 às
-   22:05, inclusive nos fins de semana?
-3. A planta opera parcialmente durante o dia aos sábados e domingos?
-4. Os nomes são adequados, ou existem termos internos melhores (por exemplo, "parada
-   noturna", "espera compensada")?
+1. Os três nomes correspondem aos estados reais de operação?
+2. A energia reativa adiantada está relacionada a equipamentos de compensação ou a outro processo?
+3. Os padrões diários e semanais mostrados nos notebooks 01 e 03 correspondem à programação da planta?
+4. Quais termos devem aparecer nos relatórios operacionais?
 
-Se a pergunta 2 for confirmada, o regime capacitivo é uma janela de
-**sobrecompensação**: os capacitores permanecem ligados enquanto a carga está baixa, o
-que pode ser faturado como excedente de energia reativa adiantada.
+## 3. Triagem de alertas pela operação
 
-## 3. Triagem de alertas (operação)
+O notebook 03 calibra o limiar do Isolation Forest em 0,6247 na validação. Seu filtro
+marca uma fronteira quando o regime previsto de uma leitura difere do de uma vizinha.
+As contagens apresentadas são:
 
-Cada alerta recebe duas marcações objetivas:
+| Período | Alertas brutos | Alertas após o filtro de fronteira | Alertas brutos em fronteiras |
+| --- | ---: | ---: | ---: |
+| Validação | 59 | 7 | 52 |
+| Teste histórico | 49 | 5 | 44 |
 
-- **fronteira** — seu regime difere do da leitura anterior ou seguinte;
-- **recorrente** — o mesmo dia da semana e intervalo gerou alerta em pelo menos três
-  semanas distintas.
+A concentração dos alertas em fronteiras na validação é 9,5 vezes a participação das
+leituras em fronteira, o que ativou a regra do filtro no notebook 03. Isso mostra uma
+associação com mudanças de regime previsto; não estabelece que sejam eventos rotineiros
+nem que o filtro seja seguro. O notebook também registra que 40,7% dos alertas brutos
+da validação compartilham dia da semana e horário com alertas de pelo menos três
+semanas distintas. A recorrência, por si só, não identifica a causa.
 
-**A maioria dos alertas coincide com fronteiras de regime.** Isso não comprova que sejam
-transições normais: a classificação exige confirmação operacional. As leituras de fronteira são 11,1%
-de todas as leituras, mas 81,3% dos alertas (88% na validação, 90% no teste). Uma leitura
-de 15 minutos que abrange uma mudança de estado fica a meio caminho entre os dois estados
-e parece incomum. Os dois padrões mais frequentes são o desligamento do capacitor
-(22:00–22:15, até 32 semanas) e o início da pausa dos dias úteis (12:00–12:15, 20–29
-semanas).
-
-| Prioridade | Categoria sugerida | Alertas | Treino | Validação | Teste |
-| --- | --- | --- | --- | --- | --- |
-| 1 | isolado — investigar | 38 | 36 | 2 | 0 |
-| 2 | padrão recorrente | 70 | 60 | 5 | 5 |
-| 3 | transição pontual | 50 | 30 | 13 | 7 |
-| 4 | transição programada | 421 | 345 | 39 | 37 |
-
-Os escores do treino são dentro da amostra (o Isolation Forest foi ajustado no treino),
-então a taxa de alertas do treino (~2%) não é comparável com a da validação e do teste
-(~1%).
-
-**Os alertas isolados formam dois episódios que merecem investigação:**
-
-- **15–23 de julho, 02:15–03:00** — corrente adiantada à noite na maioria das noites,
-  fora do horário dos capacitores. Hipótese: compensação deixada ligada durante a noite
-  por cerca de uma semana (mudança no temporizador, manutenção ou falha);
-- **22 de maio, 09:00–10:00** — carga média (~25 kWh) com corrente adiantada.
-
-**Planilha de triagem.** `artifacts/tables/revisao_alertas_triagem.csv` lista todos os
-579 alertas por prioridade e escore, com uma coluna `parecer_operacao` vazia. Valores
-permitidos: `rotina` (evento programado conhecido), `transicao` (mudança de estado
-normal), `falha` (problema real de equipamento ou processo), `investigar` (desconhecido),
-`dado` (erro de medição ou de registro). Depois de preenchida, a precisão do detector
-poderá ser medida pela primeira vez.
-
-## Filtro de transição (aplicado na v1.1)
-
-A seção 10 do notebook 03 aplica o filtro de fronteira: 59 → 7 alertas na validação e 49 → 5
-alertas no teste. A planilha de triagem mantém todos os 579 alertas não filtrados, para
-que a operação ainda possa confirmar que as transições não são de interesse; se forem,
-republicar com `transition_filter=False`.
+**Revisão proposta:** examinar alertas mantidos e suprimidos pelo filtro, registrar
+se cada um corresponde a rotina, incidente relevante ou situação incerta e revisar
+uma amostra de leituras sem alerta. É preciso ouvir a planta antes de estimar a
+qualidade da detecção de falhas ou escolher uma taxa operacional de alertas. Os campos
+publicados `is_anomaly_raw` e `anomaly_score` preservam os sinais sem filtro para essa
+revisão.

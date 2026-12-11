@@ -18,14 +18,14 @@
 
 | Caminho | Conteúdo | Política no Git |
 | --- | --- | --- |
-| artifacts/data/raw | fonte local da UCI | ignorado |
-| artifacts/data/processed | dicionários e dados preparados | ignorado |
-| artifacts/tables | tabelas analíticas geradas | ignorado |
-| artifacts/images | figuras geradas | ignorado |
-| artifacts/models | `ModelBundle` serializado (`final_model.joblib`) | ignorado |
-| artifacts/metadata | métricas, registro do pré-processamento e manifesto | ignorado |
+| artifacts/data/raw | fonte local da UCI | CSV bruto versionado |
+| artifacts/data/processed | dicionários e dados preparados | `prepared_dataset.csv` e `analysis_results.csv` versionados; demais saídas locais |
+| artifacts/tables | tabelas analíticas geradas | saídas locais ignoradas |
+| artifacts/images | figuras geradas | saídas locais ignoradas |
+| artifacts/models | `ModelBundle` e modelo supervisionado serializados | os dois arquivos `.joblib` publicados são versionados |
+| artifacts/metadata | métricas, pré-processamento e manifesto | `final_metrics.json`, `preprocessing.json` e `manifest.json` versionados |
 | artifacts/notebooks | investigação reproduzível | versionado com saídas, para que os resultados possam ser lidos sem reexecução |
 
-A lógica reutilizável aprovada deve sair dos notebooks e ir para `src/regime_anomaly`.
-A documentação registra a metodologia estável e evidências preliminares, enquanto as
-saídas pesadas são regeneradas localmente.
+A lógica reutilizável compartilhada pelos notebooks e pela inferência está em
+`src/regime_anomaly`. O snapshot versionado sustenta o painel; tabelas e figuras
+exploratórias podem ser regeneradas pelos notebooks.
